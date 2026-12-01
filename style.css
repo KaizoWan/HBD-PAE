@@ -1,6 +1,8 @@
+
 /* =========================================
    TEMA: SCRAPBOOK PINK STRAWBERRY 🍓
    ========================================= */
+
 :root {
   --latar: #fff0f3;
   --putih: #fffaf8;
@@ -16,8 +18,15 @@
   --stroberi-kursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='24' font-size='22'>🍓</text></svg>") 6 4, auto;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
 
 body {
   font-family: "Patrick Hand", cursive;
@@ -31,11 +40,19 @@ body {
   overflow: hidden;
   cursor: var(--stroberi-kursor);
 }
-button, .klik { cursor: var(--stroberi-kursor); }
 
-.tersembunyi { display: none !important; }
+button, .klik {
+  cursor: var(--stroberi-kursor);
+}
 
-/* ---------- SCENE ---------- */
+.tersembunyi {
+  display: none !important;
+}
+
+/* =========================================
+   SCENE
+   ========================================= */
+
 .scene {
   position: fixed;
   inset: 0;
@@ -47,12 +64,22 @@ button, .klik { cursor: var(--stroberi-kursor); }
   opacity: 0;
   pointer-events: none;
   transform: scale(0.96) rotate(-1deg);
-  transition: opacity 0.9s ease, transform 0.9s ease;
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
   z-index: 2;
 }
-.scene.active { opacity: 1; pointer-events: auto; transform: none; }
 
-/* ---------- KERTAS & WASHI TAPE STROBERI ---------- */
+.scene.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* =========================================
+   KERTAS & WASHI TAPE STROBERI
+   ========================================= */
+
 .paper {
   position: relative;
   background: var(--putih);
@@ -64,6 +91,7 @@ button, .klik { cursor: var(--stroberi-kursor); }
   width: 100%;
   transform: rotate(-1.2deg);
 }
+
 .tape {
   position: absolute;
   top: -14px;
@@ -73,10 +101,19 @@ button, .klik { cursor: var(--stroberi-kursor); }
   transform: translateX(-50%) rotate(-3deg);
   opacity: 0.9;
   background-color: var(--pink);
-  /* motif stroberi kecil */
+
+  /* Motif stroberi kecil */
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><text x='4' y='19' font-size='13'>🍓</text></svg>");
   background-size: 26px 26px;
-  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+
+  clip-path: polygon(
+    3% 0,
+    97% 4%,
+    100% 50%,
+    96% 100%,
+    2% 96%,
+    0 50%
+  );
 }
 
 .judul {
@@ -86,9 +123,16 @@ button, .klik { cursor: var(--stroberi-kursor); }
   line-height: 1.1;
   margin: 6px 0 18px;
 }
-.kecil { font-size: 1.1rem; color: var(--tinta-muda); }
 
-/* ---------- TOMBOL ---------- */
+.kecil {
+  font-size: 1.1rem;
+  color: var(--tinta-muda);
+}
+
+/* =========================================
+   TOMBOL
+   ========================================= */
+
 .btn {
   font-family: inherit;
   font-size: 1.25rem;
@@ -100,14 +144,32 @@ button, .klik { cursor: var(--stroberi-kursor); }
   box-shadow: 0 4px 0 var(--stroberi-tua);
   transition: transform 0.15s;
 }
-.btn:hover { transform: translateY(-2px) rotate(-1deg); }
-.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--stroberi-tua); }
-.btn-besar { font-size: 1.5rem; padding: 12px 36px; }
+
+.btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--stroberi-tua);
+}
+
+.btn-besar {
+  font-size: 1.5rem;
+  padding: 12px 36px;
+}
 
 /* =========================================
    SCENE 0 — GEMBOK STROBERI
    ========================================= */
-.gembok { position: relative; width: 100px; height: 130px; margin: 6px auto 22px; }
+
+.gembok {
+  position: relative;
+  width: 100px;
+  height: 130px;
+  margin: 6px auto 22px;
+}
+
 .gembok-kait {
   position: absolute;
   left: 50%;
@@ -121,6 +183,7 @@ button, .klik { cursor: var(--stroberi-kursor); }
   transform-origin: 85% 100%;
   transition: transform 0.6s cubic-bezier(.5,-0.5,.5,1.5);
 }
+
 .stroberi {
   position: absolute;
   bottom: 0;
@@ -128,14 +191,22 @@ button, .klik { cursor: var(--stroberi-kursor); }
   width: 90px;
   height: 86px;
   background-color: var(--stroberi);
-  background-image: radial-gradient(#ffe27a 1.6px, transparent 2px);
+
+  background-image:
+    radial-gradient(#ffe27a 1.6px, transparent 2px);
+
   background-size: 14px 14px;
-  border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%;
+
+  border-radius:
+    45% 45% 50% 50% / 35% 35% 65% 65%;
+
   box-shadow: inset -8px -8px 0 rgba(0,0,0,0.08);
+
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
 .daun {
   position: absolute;
   top: -12px;
@@ -144,9 +215,24 @@ button, .klik { cursor: var(--stroberi-kursor); }
   height: 22px;
   transform: translateX(-50%);
   background: var(--daun);
-  clip-path: polygon(0 40%, 15% 0, 30% 45%, 50% 0, 70% 45%, 85% 0, 100% 40%, 80% 100%, 20% 100%);
-  transition: transform 0.7s cubic-bezier(.3,1.6,.6,1), opacity 0.7s;
+
+  clip-path: polygon(
+    0 40%,
+    15% 0,
+    30% 45%,
+    50% 0,
+    70% 45%,
+    85% 0,
+    100% 40%,
+    80% 100%,
+    20% 100%
+  );
+
+  transition:
+    transform 0.7s cubic-bezier(.3,1.6,.6,1),
+    opacity 0.7s;
 }
+
 .lubang {
   width: 12px;
   height: 22px;
@@ -154,18 +240,54 @@ button, .klik { cursor: var(--stroberi-kursor); }
   border-radius: 6px 6px 3px 3px;
   margin-top: 8px;
 }
-.gembok.terbuka .gembok-kait { transform: translateX(-50%) translateY(-16px) rotate(25deg); }
-.gembok.terbuka .daun { transform: translate(40px, -60px) rotate(80deg); opacity: 0; }
-.gembok.goyang { animation: goyang 0.5s; }
-@keyframes goyang {
-  0%, 100% { transform: rotate(0); }
-  20% { transform: rotate(-12deg); }
-  40% { transform: rotate(10deg); }
-  60% { transform: rotate(-7deg); }
-  80% { transform: rotate(4deg); }
+
+.gembok.terbuka .gembok-kait {
+  transform:
+    translateX(-50%)
+    translateY(-16px)
+    rotate(25deg);
 }
 
-#form-gembok { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.gembok.terbuka .daun {
+  transform: translate(40px, -60px) rotate(80deg);
+  opacity: 0;
+}
+
+.gembok.goyang {
+  animation: goyang 0.5s;
+}
+
+@keyframes goyang {
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  20% {
+    transform: rotate(-12deg);
+  }
+
+  40% {
+    transform: rotate(10deg);
+  }
+
+  60% {
+    transform: rotate(-7deg);
+  }
+
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+/* ---------- FORM PASSWORD ---------- */
+
+#form-gembok {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
 #input-pass {
   font-family: "Caveat", cursive;
   font-size: 1.8rem;
@@ -179,18 +301,64 @@ button, .klik { cursor: var(--stroberi-kursor); }
   color: var(--tinta);
   outline: none;
 }
-.petunjuk { margin-top: 16px; font-size: 1.05rem; color: var(--tinta-muda); }
-.pesan-salah { min-height: 1.6em; margin-top: 8px; font-size: 1.2rem; color: var(--stroberi); }
+
+.petunjuk {
+  margin-top: 16px;
+  font-size: 1.05rem;
+  color: var(--tinta-muda);
+}
+
+.pesan-salah {
+  min-height: 1.6em;
+  margin-top: 8px;
+  font-size: 1.2rem;
+  color: var(--stroberi);
+}
 
 /* =========================================
    SCENE 1 — KUE STROBERI & LILIN
    ========================================= */
-.wrap-lilin { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
-.judul-lilin { margin: 0; max-width: 600px; transition: transform 0.5s; }
-.judul-lilin.ultah { font-size: 3rem; color: var(--stroberi); animation: muncul 0.8s ease; }
-@keyframes muncul { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-.kue { position: relative; width: 300px; height: 280px; }
+.wrap-lilin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.judul-lilin {
+  margin: 0;
+  max-width: 600px;
+  transition: transform 0.5s;
+}
+
+.judul-lilin.ultah {
+  font-size: 3rem;
+  color: var(--stroberi);
+  animation: muncul 0.8s ease;
+}
+
+@keyframes muncul {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.kue {
+  position: relative;
+  width: 300px;
+  height: 280px;
+}
+
+/* ---------- LILIN ---------- */
+
 .lilin-wrap {
   position: absolute;
   top: 0;
@@ -200,14 +368,23 @@ button, .klik { cursor: var(--stroberi-kursor); }
   gap: 34px;
   z-index: 3;
 }
+
 .lilin {
   position: relative;
   width: 14px;
   height: 70px;
   margin-top: 46px;
   border-radius: 4px;
-  background: repeating-linear-gradient(-45deg, #fff 0 6px, var(--pink) 6px 12px);
+
+  background: repeating-linear-gradient(
+    -45deg,
+    #fff 0 6px,
+    var(--pink) 6px 12px
+  );
 }
+
+/* ---------- API LILIN ---------- */
+
 .api {
   position: absolute;
   bottom: 100%;
@@ -216,17 +393,39 @@ button, .klik { cursor: var(--stroberi-kursor); }
   height: 28px;
   margin-left: -8px;
   margin-bottom: 4px;
-  background: radial-gradient(circle at 50% 70%, #fff6c2 15%, #ffc94d 45%, #ff8a3d 80%);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+
+  background: radial-gradient(
+    circle at 50% 70%,
+    #fff6c2 15%,
+    #ffc94d 45%,
+    #ff8a3d 80%
+  );
+
+  border-radius:
+    50% 50% 50% 50% / 60% 60% 40% 40%;
+
   transform-origin: 50% 100%;
   transform: scale(var(--besar, 1));
   animation: kelip 0.18s infinite alternate;
-  box-shadow: 0 0 18px 6px rgba(255, 201, 77, 0.45);
+
+  box-shadow:
+    0 0 18px 6px rgba(255, 201, 77, 0.45);
 }
+
 @keyframes kelip {
-  from { transform: scale(var(--besar, 1)) rotate(-3deg); }
-  to { transform: scale(calc(var(--besar, 1) * 1.08)) rotate(3deg); }
+  from {
+    transform: scale(var(--besar, 1)) rotate(-3deg);
+  }
+
+  to {
+    transform:
+      scale(calc(var(--besar, 1) * 1.08))
+      rotate(3deg);
+  }
 }
+
+/* ---------- ASAP LILIN ---------- */
+
 .asap {
   position: absolute;
   bottom: 100%;
@@ -238,15 +437,43 @@ button, .klik { cursor: var(--stroberi-kursor); }
   background: rgba(160, 127, 136, 0.5);
   opacity: 0;
 }
-.mati .api { animation: padam 0.4s forwards; }
-.mati .asap { animation: asap 1.6s ease-out forwards; }
-@keyframes padam { to { transform: scale(0); opacity: 0; } }
-@keyframes asap {
-  0% { opacity: 0.8; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-60px) scale(4); }
+
+.mati .api {
+  animation: padam 0.4s forwards;
 }
 
-.kue-atas, .kue-bawah { position: absolute; left: 50%; transform: translateX(-50%); }
+.mati .asap {
+  animation: asap 1.6s ease-out forwards;
+}
+
+@keyframes padam {
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes asap {
+  0% {
+    opacity: 0.8;
+    transform: translateY(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(4);
+  }
+}
+
+/* ---------- BAGIAN KUE ---------- */
+
+.kue-atas,
+.kue-bawah {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .kue-atas {
   top: 116px;
   width: 210px;
@@ -255,6 +482,7 @@ button, .klik { cursor: var(--stroberi-kursor); }
   border-radius: 12px 12px 6px 6px;
   z-index: 2;
 }
+
 .krim {
   position: absolute;
   top: 0;
@@ -263,26 +491,66 @@ button, .klik { cursor: var(--stroberi-kursor); }
   height: 26px;
   background: var(--pink);
   border-radius: 12px 12px 0 0;
-  /* lelehan krim */
-  clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 84% 65%, 74% 95%, 64% 60%, 52% 100%, 42% 62%, 30% 92%, 20% 60%, 10% 100%, 0 70%);
+
+  /* Lelehan krim */
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 70%,
+    92% 100%,
+    84% 65%,
+    74% 95%,
+    64% 60%,
+    52% 100%,
+    42% 62%,
+    30% 92%,
+    20% 60%,
+    10% 100%,
+    0 70%
+  );
 }
+
 .buah {
   position: absolute;
   top: -20px;
   font-size: 26px;
 }
-.buah:nth-child(2) { left: 14px; transform: rotate(-15deg); }
-.buah:nth-child(3) { left: 66px; }
-.buah:nth-child(4) { left: 118px; transform: rotate(10deg); }
-.buah:nth-child(5) { left: 168px; transform: rotate(20deg); }
+
+.buah:nth-child(2) {
+  left: 14px;
+  transform: rotate(-15deg);
+}
+
+.buah:nth-child(3) {
+  left: 66px;
+}
+
+.buah:nth-child(4) {
+  left: 118px;
+  transform: rotate(10deg);
+}
+
+.buah:nth-child(5) {
+  left: 168px;
+  transform: rotate(20deg);
+}
+
 .kue-bawah {
   top: 176px;
   width: 260px;
   height: 78px;
-  background: linear-gradient(var(--pink-muda) 0 40%, #fff 40% 50%, var(--pink-muda) 50%);
+
+  background: linear-gradient(
+    var(--pink-muda) 0 40%,
+    #fff 40% 50%,
+    var(--pink-muda) 50%
+  );
+
   border-radius: 10px 10px 8px 8px;
   z-index: 1;
 }
+
 .piring {
   position: absolute;
   bottom: 14px;
@@ -294,52 +562,116 @@ button, .klik { cursor: var(--stroberi-kursor); }
   border-radius: 50%;
   box-shadow: 0 6px 12px rgba(198, 61, 87, 0.15);
 }
-.aksi-lilin { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 
-/* ---------- CONFETTI ---------- */
-#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.aksi-lilin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =========================================
+   CONFETTI
+   ========================================= */
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
 .cf {
   position: absolute;
   top: -30px;
   animation: jatuh linear forwards;
 }
+
 @keyframes jatuh {
-  to { transform: translate(var(--dx, 0), 110vh) rotate(var(--rot, 540deg)); }
+  to {
+    transform:
+      translate(var(--dx, 0), 110vh)
+      rotate(var(--rot, 540deg));
+  }
 }
 
 /* =========================================
    SCENE 2 — AMPLOP & SURAT
    ========================================= */
+
 .amplop {
   position: relative;
   width: 300px;
   height: 190px;
   animation: ngambang 2.4s ease-in-out infinite;
-  transition: transform 0.6s, opacity 0.6s;
+
+  transition:
+    transform 0.6s,
+    opacity 0.6s;
 }
-@keyframes ngambang { 50% { transform: translateY(-10px) rotate(-1deg); } }
-.amplop-belakang, .amplop-depan, .amplop-tutup, .amplop-kertas { position: absolute; }
-.amplop-belakang { inset: 0; background: var(--stroberi); border-radius: 8px; }
+
+@keyframes ngambang {
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+
+.amplop-belakang,
+.amplop-depan,
+.amplop-tutup,
 .amplop-kertas {
-  left: 16px; right: 16px; top: 14px; bottom: 10px;
+  position: absolute;
+}
+
+.amplop-belakang {
+  inset: 0;
+  background: var(--stroberi);
+  border-radius: 8px;
+}
+
+.amplop-kertas {
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  bottom: 10px;
   background: var(--putih);
   border-radius: 4px;
   transition: transform 0.8s 0.5s ease;
 }
+
 .amplop-depan {
   inset: 0;
   background: var(--pink);
   border-radius: 8px;
-  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+
+  clip-path: polygon(
+    0 0,
+    50% 55%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
 }
+
 .amplop-tutup {
-  left: 0; right: 0; top: 0; height: 110px;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 110px;
   background: #f29db1;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 100%
+  );
+
   transform-origin: top;
   transition: transform 0.6s ease;
   z-index: 2;
 }
+
 .amplop-segel {
   position: absolute;
   left: 50%;
@@ -349,16 +681,39 @@ button, .klik { cursor: var(--stroberi-kursor); }
   z-index: 3;
   transition: opacity 0.3s;
 }
-.amplop.buka { animation: none; }
-.amplop.buka .amplop-tutup { transform: rotateX(180deg); z-index: 0; }
-.amplop.buka .amplop-segel { opacity: 0; }
-.amplop.buka .amplop-kertas { transform: translateY(-90px); }
-.petunjuk-amplop { margin-top: 22px; }
+
+.amplop.buka {
+  animation: none;
+}
+
+.amplop.buka .amplop-tutup {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.amplop.buka .amplop-segel {
+  opacity: 0;
+}
+
+.amplop.buka .amplop-kertas {
+  transform: translateY(-90px);
+}
+
+.petunjuk-amplop {
+  margin-top: 22px;
+}
+
+/* ---------- KERTAS SURAT ---------- */
 
 .surat {
   position: relative;
   background: var(--putih);
-  background-image: repeating-linear-gradient(transparent 0 33px, rgba(229, 86, 111, 0.15) 33px 34px);
+
+  background-image: repeating-linear-gradient(
+    transparent 0 33px,
+    rgba(229, 86, 111, 0.15) 33px 34px
+  );
+
   width: 100%;
   max-width: 640px;
   max-height: 82vh;
@@ -369,6 +724,7 @@ button, .klik { cursor: var(--stroberi-kursor); }
   transform: rotate(-0.8deg);
   animation: muncul 0.7s ease;
 }
+
 .surat-isi {
   font-family: "Caveat", cursive;
   font-size: 1.75rem;
@@ -377,7 +733,15 @@ button, .klik { cursor: var(--stroberi-kursor); }
   text-align: left;
   min-height: 200px;
 }
-.surat-isi .ttd { display: block; text-align: right; margin-top: 18px; }
+
+.surat-isi .ttd {
+  display: block;
+  text-align: right;
+  margin-top: 18px;
+}
+
+/* ---------- ANIMASI MENGETIK ---------- */
+
 .kursor-ketik {
   display: inline-block;
   width: 2px;
@@ -386,11 +750,28 @@ button, .klik { cursor: var(--stroberi-kursor); }
   vertical-align: middle;
   animation: kedip 0.8s steps(1) infinite;
 }
-@keyframes kedip { 50% { opacity: 0; } }
-.surat-skip { text-align: center; margin-top: 14px; font-size: 0.95rem; }
-#btn-ke-cerita { display: block; margin: 18px auto 0; }
 
-/* ---------- MINI PLAYER ---------- */
+@keyframes kedip {
+  50% {
+    opacity: 0;
+  }
+}
+
+.surat-skip {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.95rem;
+}
+
+#btn-ke-cerita {
+  display: block;
+  margin: 18px auto 0;
+}
+
+/* =========================================
+   MINI PLAYER
+   ========================================= */
+
 .player {
   position: fixed;
   left: 18px;
@@ -407,16 +788,36 @@ button, .klik { cursor: var(--stroberi-kursor); }
   transition: transform 0.6s ease;
   max-width: calc(100vw - 36px);
 }
-.player.tampil { transform: none; }
+
+.player.tampil {
+  transform: none;
+}
+
 .vinyl {
   flex-shrink: 0;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--stroberi) 0 22%, var(--tinta) 23% 26%, #3d2a30 27% 100%);
+
+  background: radial-gradient(
+    circle,
+    var(--stroberi) 0 22%,
+    var(--tinta) 23% 26%,
+    #3d2a30 27% 100%
+  );
 }
-.vinyl.muter { animation: putar 3s linear infinite; }
-.player-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.1; }
+
+.vinyl.muter {
+  animation: putar 3s linear infinite;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.1;
+}
+
 .player-judul {
   font-family: "Caveat", cursive;
   font-weight: 700;
@@ -426,7 +827,13 @@ button, .klik { cursor: var(--stroberi-kursor); }
   text-overflow: ellipsis;
   max-width: 170px;
 }
-.player-artis { font-size: 0.85rem; color: var(--tinta-muda); white-space: nowrap; }
+
+.player-artis {
+  font-size: 0.85rem;
+  color: var(--tinta-muda);
+  white-space: nowrap;
+}
+
 .player-btn {
   border: none;
   background: var(--pink-muda);
@@ -437,15 +844,41 @@ button, .klik { cursor: var(--stroberi-kursor); }
   flex-shrink: 0;
 }
 
-/* ---------- HIASAN MELAYANG ---------- */
-#doodles { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-.doodle { position: absolute; bottom: -40px; opacity: 0.55; animation: naik linear infinite; }
-@keyframes naik {
-  from { transform: translateY(0) rotate(0); }
-  to { transform: translateY(-115vh) rotate(var(--rot, 180deg)); }
+/* =========================================
+   HIASAN MELAYANG
+   ========================================= */
+
+#doodles {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-/* ---------- TOAST ---------- */
+.doodle {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0.55;
+  animation: naik linear infinite;
+}
+
+@keyframes naik {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+
+  to {
+    transform:
+      translateY(-115vh)
+      rotate(var(--rot, 180deg));
+  }
+}
+
+/* =========================================
+   TOAST NOTIFICATION
+   ========================================= */
+
 .toast {
   position: fixed;
   top: 18px;
@@ -461,25 +894,136 @@ button, .klik { cursor: var(--stroberi-kursor); }
   max-width: 90vw;
   text-align: center;
 }
-.toast.tampil { transform: translate(-50%, 0); }
 
-@keyframes putar { to { transform: rotate(360deg); } }
+.toast.tampil {
+  transform: translate(-50%, 0);
+}
+
+@keyframes putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* =========================================
    VERSI HP
    ========================================= */
+
 @media (max-width: 700px) {
-  body { cursor: auto; }
-  .scene { padding: 16px; }
-  .paper { padding: 34px 22px 24px; }
-  .judul { font-size: 1.85rem; }
-  .judul-lilin.ultah { font-size: 2.3rem; }
-  .kue { transform: scale(0.85); margin: -20px 0; }
-  .amplop { transform: scale(0.85); }
-  .surat { padding: 38px 22px 24px; max-height: 78vh; }
-  .surat-isi { font-size: 1.45rem; line-height: 30px; }
-  .surat { background-image: repeating-linear-gradient(transparent 0 29px, rgba(229, 86, 111, 0.15) 29px 30px); }
-  .player { left: 10px; right: 10px; bottom: 10px; }
-  .player-judul { max-width: none; }
-  .player-info { flex: 1; }
+
+  body {
+    cursor: auto;
+  }
+
+  .scene {
+    padding: 16px;
+  }
+
+  .paper {
+    padding: 34px 22px 24px;
+  }
+
+  .judul {
+    font-size: 1.85rem;
+  }
+
+  .judul-lilin.ultah {
+    font-size: 2.3rem;
+  }
+
+  .kue {
+    transform: scale(0.85);
+    margin: -20px 0;
+  }
+
+  .amplop {
+    transform: scale(0.85);
+  }
+
+  .surat {
+    padding: 38px 22px 24px;
+    max-height: 78vh;
+  }
+
+  .surat-isi {
+    font-size: 1.45rem;
+    line-height: 30px;
+  }
+
+  .surat {
+    background-image: repeating-linear-gradient(
+      transparent 0 29px,
+      rgba(229, 86, 111, 0.15) 29px 30px
+    );
+  }
+
+  .player {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .player-judul {
+    max-width: none;
+  }
+
+  .player-info {
+    flex: 1;
+  }
+}
+
+/* =========================================
+   ANIMASI TRANSISI SCENE BARU
+   ========================================= */
+
+.scene.active .paper:not(#kartu-bab),
+.scene.active .wrap-lilin,
+.scene.active .t4-wrap {
+  animation: sweet-enter .75s cubic-bezier(.2,.8,.3,1) both;
+}
+
+@keyframes sweet-enter {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: .94;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* =========================================
+   ANIMASI TIUP LILIN BARU
+   ========================================= */
+
+.hembus .lilin:not(.mati) .api {
+  animation: hembus-api .55s ease-out;
+}
+
+@keyframes hembus-api {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform:
+      translateX(9px)
+      skewX(28deg)
+      scale(.45,.7);
+  }
+}
+
+/* ---------- STATUS TIUPAN ---------- */
+
+#status-tiup {
+  min-height: 2em;
+  margin-top: 8px;
+}
+
+#btn-tap-tiup {
+  margin-left: 4px;
 }
