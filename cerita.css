@@ -1,0 +1,105 @@
+/* =========================================
+   TAHAP 3 — CERITA KITA
+   ========================================= */
+body { transition: background-color 1.6s; }
+body.badai { background-color: #9ba1a8; background-image: radial-gradient(rgba(0,0,0,.08) 1.3px, transparent 1.3px); }
+body.pelangi { background-color: #fff4ec; }
+#doodles { transition: opacity 1.5s; }
+body.badai #doodles { opacity: 0; }
+
+#scene-cerita { padding: 0; }
+#stage { position: absolute; inset: 0; overflow: hidden; transition: opacity .7s; }
+#stage.pudar { opacity: 0; }
+body.badai #stage, body.badai #kartu-bab { filter: grayscale(1); }
+
+/* kartu judul bab */
+#kartu-bab {
+  position: relative; z-index: 5; opacity: 0; pointer-events: none;
+  transform: rotate(-1.2deg) scale(.9); transition: opacity .8s, transform .8s;
+}
+#kartu-bab.tampil { opacity: 1; pointer-events: auto; transform: rotate(-1.2deg); }
+.tulisan-bab { font-family: "Caveat", cursive; font-size: 1.6rem; margin-top: 6px; }
+
+/* lirik besar */
+#lirik { position: absolute; left: 0; right: 0; bottom: 16%; z-index: 4; text-align: center; pointer-events: none; padding: 0 20px; }
+#lirik span {
+  display: block; font-family: "Caveat", cursive; font-weight: 700; font-size: 3rem; line-height: 1.1;
+  color: var(--stroberi-tua); text-shadow: 0 2px 0 #fff, 0 0 18px rgba(255,255,255,.95);
+  opacity: 0; animation: lirik-masuk 1.2s forwards;
+}
+body.badai #lirik span { color: #f3f3f3; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+@keyframes lirik-masuk { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+
+.lewati { position: absolute; right: 16px; bottom: 16px; z-index: 6; font-size: 1rem; padding: 4px 14px; opacity: .55; }
+
+/* ---------- polaroid ---------- */
+.pol {
+  position: absolute; width: 170px; padding: 8px 8px 30px; background: var(--putih);
+  box-shadow: 0 8px 20px rgba(90, 64, 72, .22); transform: rotate(var(--rot, 0deg));
+}
+.pol img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--pink-muda); }
+.muncul { animation: pol-muncul 1.1s ease both; }
+@keyframes pol-muncul { from { opacity: 0; transform: rotate(var(--rot)) scale(.85) translateY(10px); } to { opacity: 1; transform: rotate(var(--rot)); } }
+.pop { animation: pol-pop .5s cubic-bezier(.3,1.7,.5,1) both; }
+@keyframes pol-pop { from { opacity: 0; transform: rotate(var(--rot)) scale(.2); } to { opacity: 1; transform: rotate(var(--rot)); } }
+
+/* perangko (bab jarak) */
+.perangko { width: 110px; padding: 9px; background: #fff; border: 2px dashed var(--pink); outline: 6px dotted #fff; outline-offset: -1px; filter: sepia(.35); }
+.perangko img { aspect-ratio: 4/5; }
+
+/* jatuh (bab badai) */
+.pol.jatuh { top: -220px; filter: grayscale(1) brightness(.85); animation: jatuh-foto linear forwards; }
+@keyframes jatuh-foto { to { transform: translateY(125vh) rotate(var(--rot, 6deg)); } }
+.getar { box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.getar img { animation: getar .12s infinite; }
+@keyframes getar { 25% { transform: translate(2px, -1px); } 75% { transform: translate(-2px, 1px); } }
+.pol.redup { width: 210px; filter: grayscale(1) brightness(.7); opacity: 0; animation: redup 6s ease forwards; }
+@keyframes redup { 0%, 100% { opacity: 0; } 35%, 65% { opacity: .85; } }
+
+.hujan { position: absolute; top: -70px; width: 2px; height: 60px; background: linear-gradient(transparent, rgba(255,255,255,.65)); animation: hujan linear infinite; }
+@keyframes hujan { to { transform: translateY(115vh); } }
+
+/* pelangi (bab baikan) */
+.busur { position: absolute; left: 50%; top: 6%; width: min(90vw, 760px); height: min(45vw, 380px); transform: translateX(-50%); opacity: .6;
+  background: radial-gradient(circle at 50% 100%, transparent 58%, #f9b8c8 58% 63%, #ffd9a8 63% 68%, #fff3a8 68% 73%, #bfe8bf 73% 78%, #b8dcf5 78% 83%, #d9c7f2 83% 88%, transparent 88%);
+  animation: busur-muncul 2.4s ease both; }
+@keyframes busur-muncul { from { opacity: 0; } to { opacity: .6; } }
+
+/* ---------- gelembung (bab jatuh cinta) ---------- */
+.gel {
+  position: absolute; bottom: -170px; border-radius: 50%; padding: 5px; cursor: pointer;
+  background: radial-gradient(circle at 30% 25%, #fff, rgba(249,184,200,.55));
+  box-shadow: inset 0 0 14px rgba(255,255,255,.9), 0 6px 18px rgba(229,86,111,.25);
+  animation: naik-gel linear forwards;
+}
+.gel img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+@keyframes naik-gel { 50% { margin-left: 24px; } to { transform: translateY(-125vh); margin-left: -10px; } }
+.gel.pop { animation: letus .3s forwards; }
+@keyframes letus { to { transform: scale(1.7); opacity: 0; } }
+.besar { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; background: rgba(255,240,243,.7); animation: pol-pop .4s both; --rot: 0deg; }
+.besar img { max-width: 80vw; max-height: 78vh; border: 10px solid #fff; border-radius: 8px; box-shadow: 0 14px 40px rgba(90,64,72,.35); }
+
+/* ---------- ledakan foto (bab terakhir) ---------- */
+.bom { position: absolute; left: 50%; top: 45%; width: 150px; padding: 6px 6px 22px; background: #fff; box-shadow: 0 8px 20px rgba(90,64,72,.25); animation: bom 3s ease-out forwards; }
+.bom img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+@keyframes bom {
+  0% { transform: translate(-50%, -50%) scale(.2) rotate(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(var(--rot)); opacity: 0; }
+}
+
+/* ---------- peta jarak ---------- */
+.peta { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); width: min(92vw, 560px); text-align: center; z-index: 3; }
+.peta svg { width: 100%; background: var(--putih); border-radius: 6px; box-shadow: 0 10px 26px rgba(198,61,87,.18); padding: 8px; }
+.kota { font-family: "Caveat", cursive; font-size: 24px; fill: var(--tinta); font-weight: 700; }
+.km { font-family: "Caveat", cursive; font-weight: 700; font-size: 3.6rem; color: var(--stroberi); line-height: 1.1; margin-top: 8px; }
+.peta-teks { font-family: "Caveat", cursive; font-size: 1.8rem; min-height: 2.2em; animation: lirik-masuk 1.2s both; }
+
+@media (max-width: 700px) {
+  .pol { width: 120px; padding: 6px 6px 22px; }
+  .perangko { width: 80px; }
+  .bom { width: 105px; }
+  #lirik span { font-size: 2.2rem; }
+  #lirik { bottom: 12%; }
+  .km { font-size: 2.8rem; }
+}

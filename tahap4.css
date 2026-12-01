@@ -1,0 +1,94 @@
+/* =========================================
+   TAHAP 4: TOPLES, KUIS, KADO, CREDIT
+   ========================================= */
+.t4-wrap {
+  width: 100%; height: 100%; overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px 18px 90px; text-align: center;
+}
+#scene-toples .tersembunyi, #scene-kuis .tersembunyi,
+#scene-kado .tersembunyi, #scene-credit .tersembunyi { display: none !important; }
+
+/* ---------- TOPLES ---------- */
+.toples { position: relative; width: 200px; height: 240px; cursor: pointer; margin-top: 6px; transition: transform .2s; }
+.toples:active { transform: scale(.97) rotate(-1deg); }
+.toples-tutup {
+  position: absolute; top: 0; left: 28px; width: 144px; height: 26px; z-index: 2;
+  background: var(--stroberi); border-radius: 10px 10px 4px 4px;
+  box-shadow: inset 0 -5px 0 var(--stroberi-tua);
+}
+.toples-kaca {
+  position: absolute; top: 22px; left: 8px; right: 8px; bottom: 0; overflow: hidden;
+  border: 4px solid rgba(255,255,255,.9); border-radius: 22px 22px 36px 36px;
+  background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(253,224,231,.35));
+  box-shadow: 0 8px 0 rgba(229,86,111,.18), inset 8px 0 0 rgba(255,255,255,.5);
+}
+.toples-kaca .slip {
+  position: absolute; width: 38px; height: 20px; border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.08);
+}
+.toples.goyang { animation: t4-goyang .45s; }
+@keyframes t4-goyang {
+  25% { transform: rotate(-5deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-2deg); }
+}
+
+.catatan {
+  max-width: 320px; width: 100%; padding: 22px 20px 18px; position: relative;
+  animation: t4-muncul .55s cubic-bezier(.2,1.4,.4,1);
+}
+.catatan p { font-family: "Caveat", cursive; font-size: 1.7rem; line-height: 1.25; margin: 0; color: var(--stroberi-tua); }
+@keyframes t4-muncul {
+  from { transform: translateY(-120px) scale(.3) rotate(18deg); opacity: 0; }
+  to   { transform: translateY(0) scale(1) rotate(var(--miring, -2deg)); opacity: 1; }
+}
+.catatan { transform: rotate(var(--miring, -2deg)); }
+
+/* ---------- KUIS ---------- */
+.kuis-kartu { max-width: 380px; width: 100%; position: relative; padding: 26px 20px 22px; }
+.kuis-kartu h2 { font-family: "Caveat", cursive; font-size: 1.9rem; margin: 6px 0 16px; color: var(--stroberi-tua); line-height: 1.15; }
+.pilihan { display: grid; gap: 10px; }
+.pilihan button {
+  font-family: "Patrick Hand", cursive; font-size: 1.15rem; padding: 11px 14px;
+  border: 2px dashed var(--stroberi); border-radius: 14px; background: var(--putih);
+  color: var(--stroberi-tua); cursor: pointer; transition: transform .15s, background .15s;
+}
+.pilihan button:hover:not(:disabled) { background: var(--pink-muda); transform: rotate(-1deg); }
+.pilihan button.benar { background: var(--daun); border-color: var(--daun); color: #fff; border-style: solid; }
+.pilihan button.salah { opacity: .45; text-decoration: line-through; animation: t4-goyang .4s; }
+.pilihan button:disabled { cursor: default; }
+.kuis-pesan { min-height: 1.5em; margin-top: 12px; font-size: 1.1rem; color: var(--stroberi); }
+
+/* ---------- KADO ---------- */
+.kado-box { position: relative; width: 170px; height: 170px; cursor: pointer; margin-top: 30px; }
+.kado-badan {
+  position: absolute; bottom: 0; left: 8px; right: 8px; height: 112px; border-radius: 6px 6px 12px 12px;
+  background: var(--stroberi); box-shadow: inset 0 -8px 0 var(--stroberi-tua);
+}
+.kado-badan::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 22px; margin-left: -11px; background: var(--pink-muda); }
+.kado-tutup {
+  position: absolute; bottom: 104px; left: 0; right: 0; height: 40px; border-radius: 8px;
+  background: var(--stroberi-tua); transform-origin: left bottom; transition: transform .8s cubic-bezier(.5,1.6,.5,1), opacity .8s;
+}
+.kado-tutup::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 22px; margin-left: -11px; background: var(--pink); }
+.kado-tutup::after { content: "🎀"; position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font-size: 40px; }
+.kado-box.buka .kado-tutup { transform: translate(-30px, -60px) rotate(-28deg); opacity: .0; }
+.kado-box.buka { cursor: default; }
+.kado-box:not(.buka) { animation: t4-goyang 1.6s 1s infinite; }
+
+.kado-isi { max-width: 330px; width: 100%; padding: 22px 20px; position: relative; animation: t4-muncul .6s cubic-bezier(.2,1.4,.4,1); }
+.kado-isi h2 { font-family: "Caveat", cursive; font-size: 2.1rem; margin: 0 0 8px; color: var(--stroberi-tua); }
+.kado-isi p { font-size: 1.25rem; margin: 0; }
+.kado-isi video { width: 100%; border-radius: 10px; margin-top: 12px; }
+
+/* ---------- CREDIT ---------- */
+.credit-baris { opacity: 0; transform: translateY(14px); transition: opacity 1s, transform 1s; max-width: 340px; }
+.credit-baris.tampil { opacity: 1; transform: none; }
+.credit-besar { font-family: "Caveat", cursive; font-size: 2.6rem; color: var(--stroberi-tua); line-height: 1.1; }
+.credit-sedang { font-family: "Caveat", cursive; font-size: 1.7rem; color: var(--stroberi); }
+.credit-kecil { font-size: 1.05rem; color: var(--stroberi-tua); opacity: .85; }
+.credit-aksi { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+a.btn { text-decoration: none; display: inline-block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toples.goyang, .kado-box:not(.buka), .pilihan button.salah { animation: none; }
+}

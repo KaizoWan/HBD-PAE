@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atur Detik 🍓 (alat bantu, bukan untuk dia)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --latar: #fff0f3; --putih: #fffaf8; --pink: #f9b8c8; --pink-muda: #fde0e7;
+      --stroberi: #e5566f; --stroberi-tua: #c63d57; --daun: #7fbf7f; --daun-tua: #5a9e5f;
+      --tinta: #5a4048; --tinta-muda: #a07f88;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Patrick Hand", cursive; color: var(--tinta); background: var(--latar);
+      background-image: radial-gradient(rgba(229,86,111,.13) 1.3px, transparent 1.3px);
+      background-size: 22px 22px; min-height: 100vh; padding: 20px;
+    }
+    h1 { font-family: "Caveat", cursive; font-size: 2.2rem; line-height: 1.1; }
+    h2 { font-family: "Caveat", cursive; font-size: 1.6rem; margin-bottom: 8px; }
+    .kecil { font-size: 1rem; color: var(--tinta-muda); }
+    .wrap { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 270px 1fr; gap: 20px; margin-top: 14px; }
+    .kartu { background: var(--putih); border-radius: 6px; padding: 18px; box-shadow: 0 8px 22px rgba(198,61,87,.13); }
+    .full { grid-column: 1 / -1; }
+
+    /* daftar lagu */
+    #daftar { display: flex; flex-direction: column; gap: 6px; }
+    .item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 1.1rem;
+      color: var(--tinta); background: transparent; border: 2px dashed var(--pink); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+    .item:hover { background: var(--pink-muda); }
+    .item.pilih { background: var(--pink-muda); border-style: solid; border-color: var(--stroberi); }
+    .item .judul { flex: 1; min-width: 0; line-height: 1.1; }
+    .item .artis { display: block; font-size: .85rem; color: var(--tinta-muda); }
+    .item .status { font-size: .85rem; color: var(--daun-tua); white-space: nowrap; }
+
+    /* pemutar */
+    #nama-lagu { font-family: "Caveat", cursive; font-size: 1.9rem; font-weight: 700; }
+    #pesan { min-height: 1.4em; color: var(--stroberi); margin: 4px 0; }
+    .waktu { display: flex; justify-content: space-between; font-size: 1.3rem; margin: 6px 0 2px; }
+    .track { position: relative; height: 34px; }
+    .blok { position: absolute; top: 11px; height: 12px; background: var(--daun); opacity: .6; border-radius: 6px; pointer-events: none; }
+    .garis { position: absolute; top: 5px; width: 3px; height: 24px; background: var(--stroberi-tua); border-radius: 2px; pointer-events: none; transform: translateX(-1px); }
+    input[type=range] { position: absolute; inset: 0; width: 100%; height: 34px; background: transparent; -webkit-appearance: none; appearance: none; }
+    input[type=range]::-webkit-slider-runnable-track { height: 12px; background: var(--pink-muda); border-radius: 6px; }
+    input[type=range]::-moz-range-track { height: 12px; background: var(--pink-muda); border-radius: 6px; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -5px; border-radius: 50%; background: var(--stroberi); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+    input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--stroberi); border: 3px solid #fff; }
+
+    .baris { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .btn { font: inherit; font-size: 1.1rem; color: #fff; background: var(--stroberi); border: 2px dashed rgba(255,255,255,.6); border-radius: 999px;
+      padding: 7px 16px; box-shadow: 0 3px 0 var(--stroberi-tua); cursor: pointer; }
+    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--stroberi-tua); }
+    .btn.hijau { background: var(--daun-tua); box-shadow: 0 3px 0 #3f7a44; }
+    .btn.polos { background: var(--pink-muda); color: var(--tinta); box-shadow: 0 3px 0 var(--pink); border-color: transparent; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+    .tanda { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .tanda div { background: var(--pink-muda); border-radius: 8px; padding: 10px 12px; }
+    .tanda b { display: block; font-family: "Caveat", cursive; font-size: 1.9rem; line-height: 1.1; }
+    #info-durasi { margin-top: 8px; min-height: 1.4em; }
+    #info-durasi.peringatan { color: var(--stroberi); }
+
+    textarea { width: 100%; height: 190px; font: .9rem/1.4 Consolas, monospace; color: var(--tinta); background: #fff; border: 2px dashed var(--pink); border-radius: 8px; padding: 10px; resize: vertical; }
+    kbd { background: #fff; border: 1px solid var(--pink); border-bottom-width: 2px; border-radius: 4px; padding: 0 6px; font: inherit; }
+    ol { margin: 6px 0 0 20px; line-height: 1.5; }
+
+    :focus-visible { outline: 3px solid var(--stroberi); outline-offset: 2px; }
+    @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Atur Detik 🍓</h1>
+  <p class="kecil">Alat bantu untuk mencatat bagian reff tiap lagu. Halaman ini hanya untuk kamu, bukan untuk dia.</p>
+
+  <div class="wrap">
+    <!-- daftar lagu -->
+    <aside class="kartu">
+      <h2>Daftar lagu</h2>
+      <div id="daftar"></div>
+    </aside>
+
+    <!-- pemutar -->
+    <main class="kartu">
+      <div id="nama-lagu">Pilih lagu di sebelah kiri</div>
+      <p class="kecil" id="artis-lagu"></p>
+      <p id="pesan"></p>
+
+      <div class="waktu"><span id="t-now">0:00.0</span><span id="t-total">0:00.0</span></div>
+      <div class="track">
+        <div class="blok" id="blok"></div>
+        <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Posisi lagu" />
+        <div class="garis" id="g-mulai" hidden></div>
+        <div class="garis" id="g-selesai" hidden></div>
+      </div>
+
+      <div class="baris">
+        <button class="btn" id="btn-play">▶ putar</button>
+        <button class="btn polos" data-lompat="-5">⏪ 5 dtk</button>
+        <button class="btn polos" data-lompat="-1">◀ 1 dtk</button>
+        <button class="btn polos" data-lompat="1">1 dtk ▶</button>
+        <button class="btn polos" data-lompat="5">5 dtk ⏩</button>
+      </div>
+
+      <div class="tanda">
+        <div>mulai reff<b id="v-mulai">-</b><button class="btn hijau" id="btn-mulai">tandai mulai (M)</button></div>
+        <div>selesai reff<b id="v-selesai">-</b><button class="btn hijau" id="btn-selesai">tandai selesai (S)</button></div>
+      </div>
+      <p id="info-durasi" class="kecil"></p>
+
+      <div class="baris">
+        <button class="btn" id="btn-tes" disabled>🎧 tes potongan</button>
+        <button class="btn polos" id="btn-hapus" disabled>hapus tanda</button>
+      </div>
+    </main>
+
+    <!-- hasil -->
+    <section class="kartu full">
+      <h2>Hasil (siap disalin ke config.js)</h2>
+      <p class="kecil">Tiap baris sudah lengkap dengan lirik dari config.js. Ganti baris yang lagunya sama di bagian <code>bab</code>. Catatan tersimpan otomatis di browser ini.</p>
+      <textarea id="hasil" readonly></textarea>
+      <div class="baris">
+        <button class="btn" id="btn-salin">📋 salin semua</button>
+        <button class="btn polos" id="btn-reset-semua">hapus semua catatan</button>
+      </div>
+      <h2 style="margin-top:16px">Cara pakai</h2>
+      <ol>
+        <li>Pilih lagu, tekan <kbd>Spasi</kbd> untuk memutar atau menjeda.</li>
+        <li>Saat reff mulai, tekan <kbd>M</kbd>. Saat reff selesai, tekan <kbd>S</kbd>. Kalau meleset, geser dulu lalu tandai lagi.</li>
+        <li>Panah <kbd>←</kbd> <kbd>→</kbd> maju mundur 5 detik, dengan <kbd>Shift</kbd> jadi 1 detik.</li>
+        <li>Tekan "tes potongan" untuk mendengar hasilnya. Idealnya tiap potongan sekitar 15 sampai 30 detik.</li>
+        <li>Salin hasilnya ke <code>config.js</code>.</li>
+      </ol>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const KUNCI = "atur-detik-hbd-pae";
+    const ids = Object.keys(CONFIG.lagu);
+    const audio = new Audio();
+    audio.preload = "metadata";
+    let aktif = null;
+    let mode = "biasa"; // "biasa" | "tes"
+
+    // ---------- penyimpanan ----------
+    let catatan = {};
+    try { catatan = JSON.parse(localStorage.getItem(KUNCI) || "{}"); } catch {}
+    // isi awal dari config.js (kalau angkanya sudah pernah diisi)
+    CONFIG.bab.forEach((b) => b.potongan.forEach((p) => {
+      if (!catatan[p.lagu] && p.selesai > p.mulai) catatan[p.lagu] = { mulai: p.mulai, selesai: p.selesai };
+    }));
+    const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(catatan)); } catch {} };
+
+    const fmt = (t) => {
+      if (!isFinite(t)) t = 0;
+      const m = Math.floor(t / 60);
+      const s = (t - m * 60).toFixed(1).padStart(4, "0");
+      return m + ":" + s;
+    };
+    const bulat = (n) => Math.round(n * 10) / 10;
+
+    // lirik dari config.js untuk tiap lagu
+    function liriknya(id) {
+      for (const b of CONFIG.bab) for (const p of b.potongan) if (p.lagu === id) return p.lirik || [];
+      return [];
+    }
+
+    // ---------- daftar lagu ----------
+    function gambarDaftar() {
+      $("#daftar").innerHTML = "";
+      ids.forEach((id) => {
+        const d = CONFIG.lagu[id];
+        const c = catatan[id] || {};
+        const lengkap = c.mulai != null && c.selesai != null;
+        const b = document.createElement("button");
+        b.className = "item" + (id === aktif ? " pilih" : "");
+        b.innerHTML = `<span class="judul">${d.judul}<span class="artis">${d.artis}</span></span><span class="status">${lengkap ? "✓ " + fmt(c.mulai) : c.mulai != null ? "baru mulai" : ""}</span>`;
+        b.addEventListener("click", () => pilih(id));
+        $("#daftar").appendChild(b);
+      });
+    }
+
+    function pilih(id) {
+      aktif = id;
+      mode = "biasa";
+      const d = CONFIG.lagu[id];
+      $("#nama-lagu").textContent = d.judul;
+      $("#artis-lagu").textContent = d.artis;
+      $("#pesan").textContent = "";
+      audio.pause();
+      audio.src = d.file;
+      audio.load();
+      $("#seek").value = 0;
+      $("#t-now").textContent = fmt(0);
+      $("#t-total").textContent = "…";
+      $("#btn-play").textContent = "▶ putar";
+      gambarDaftar();
+      gambarTanda();
+    }
+
+    // ---------- pemutar ----------
+    audio.addEventListener("loadedmetadata", () => {
+      $("#seek").max = audio.duration;
+      $("#t-total").textContent = fmt(audio.duration);
+      gambarTanda();
+    });
+    audio.addEventListener("error", () => {
+      $("#pesan").textContent = "File tidak ketemu: " + CONFIG.lagu[aktif].file + ". Cek nama file di folder lagu/ dan buka halaman ini dari folder proyek.";
+    });
+    audio.addEventListener("play", () => $("#btn-play").textContent = "⏸ jeda");
+    audio.addEventListener("pause", () => $("#btn-play").textContent = "▶ putar");
+    audio.addEventListener("timeupdate", () => {
+      $("#t-now").textContent = fmt(audio.currentTime);
+      $("#seek").value = audio.currentTime;
+      const c = catatan[aktif];
+      if (mode === "tes" && c && audio.currentTime >= c.selesai) { audio.pause(); mode = "biasa"; }
+    });
+    $("#seek").addEventListener("input", (e) => { audio.currentTime = +e.target.value; mode = "biasa"; });
+
+    function toggle() {
+      if (!aktif) return $("#pesan").textContent = "Pilih lagu dulu ya 🍓";
+      mode = "biasa";
+      audio.paused ? audio.play() : audio.pause();
+    }
+    function lompat(d) {
+      if (!aktif) return;
+      audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + d));
+    }
+    $("#btn-play").addEventListener("click", toggle);
+    document.querySelectorAll("[data-lompat]").forEach((b) => b.addEventListener("click", () => lompat(+b.dataset.lompat)));
+
+    // ---------- menandai ----------
+    function tandai(jenis) {
+      if (!aktif) return $("#pesan").textContent = "Pilih lagu dulu ya 🍓";
+      const c = (catatan[aktif] = catatan[aktif] || {});
+      c[jenis] = bulat(audio.currentTime);
+      // kalau selesai lebih kecil dari mulai, hapus yang lama supaya tidak salah
+      if (c.mulai != null && c.selesai != null && c.selesai <= c.mulai) {
+        if (jenis === "mulai") delete c.selesai; else delete c.mulai;
+      }
+      simpan(); gambarTanda(); gambarDaftar();
+    }
+    $("#btn-mulai").addEventListener("click", () => tandai("mulai"));
+    $("#btn-selesai").addEventListener("click", () => tandai("selesai"));
+
+    function gambarTanda() {
+      const c = (aktif && catatan[aktif]) || {};
+      const dur = audio.duration || 0;
+      $("#v-mulai").textContent = c.mulai != null ? fmt(c.mulai) : "-";
+      $("#v-selesai").textContent = c.selesai != null ? fmt(c.selesai) : "-";
+      const lengkap = c.mulai != null && c.selesai != null;
+      $("#btn-tes").disabled = !lengkap;
+      $("#btn-hapus").disabled = !(c.mulai != null || c.selesai != null);
+
+      const pos = (t) => dur ? (t / dur) * 100 + "%" : "0%";
+      $("#g-mulai").hidden = c.mulai == null || !dur;
+      $("#g-selesai").hidden = c.selesai == null || !dur;
+      if (c.mulai != null) $("#g-mulai").style.left = pos(c.mulai);
+      if (c.selesai != null) $("#g-selesai").style.left = pos(c.selesai);
+      $("#blok").style.display = lengkap && dur ? "block" : "none";
+      if (lengkap && dur) { $("#blok").style.left = pos(c.mulai); $("#blok").style.width = ((c.selesai - c.mulai) / dur) * 100 + "%"; }
+
+      const info = $("#info-durasi");
+      info.className = "kecil";
+      if (lengkap) {
+        const lama = c.selesai - c.mulai;
+        info.textContent = "Panjang potongan: " + lama.toFixed(1) + " detik";
+        if (lama < 8) { info.textContent += " (pendek sekali, hampir tidak terasa)"; info.className = "kecil peringatan"; }
+        else if (lama > 40) { info.textContent += " (cukup panjang, layar reff bisa terasa lama)"; info.className = "kecil peringatan"; }
+      } else {
+        info.textContent = "";
+      }
+      gambarHasil();
+    }
+
+    $("#btn-tes").addEventListener("click", () => {
+      const c = catatan[aktif];
+      if (!c) return;
+      mode = "tes";
+      audio.currentTime = Math.max(0, c.mulai - 2); // mulai 2 detik lebih awal supaya terasa masuknya
+      audio.play();
+    });
+    $("#btn-hapus").addEventListener("click", () => {
+      delete catatan[aktif]; simpan(); gambarTanda(); gambarDaftar();
+    });
+
+    // ---------- hasil ----------
+    function gambarHasil() {
+      const baris = [];
+      ids.forEach((id) => {
+        const c = catatan[id];
+        if (!c || c.mulai == null || c.selesai == null) return;
+        const lirik = JSON.stringify(liriknya(id));
+        baris.push(`{ lagu: "${id}", mulai: ${c.mulai}, selesai: ${c.selesai}, lirik: ${lirik} },  // ${CONFIG.lagu[id].judul}`);
+      });
+      const belum = ids.filter((id) => !(catatan[id] && catatan[id].mulai != null && catatan[id].selesai != null)).map((id) => CONFIG.lagu[id].judul);
+      $("#hasil").value = (baris.length ? baris.join("\n") : "(belum ada lagu yang lengkap)")
+        + (belum.length ? "\n\n// belum diatur: " + belum.join(", ") : "");
+    }
+    $("#btn-salin").addEventListener("click", async () => {
+      const t = $("#hasil").value;
+      try { await navigator.clipboard.writeText(t); } catch { $("#hasil").select(); document.execCommand("copy"); }
+      $("#btn-salin").textContent = "✓ tersalin";
+      setTimeout(() => $("#btn-salin").textContent = "📋 salin semua", 1800);
+    });
+    $("#btn-reset-semua").addEventListener("click", () => {
+      if (!confirm("Hapus semua catatan detik di browser ini?")) return;
+      catatan = {}; simpan(); gambarTanda(); gambarDaftar();
+    });
+
+    // ---------- keyboard ----------
+    document.addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") e.target.blur(); });
+    document.addEventListener("keydown", (e) => {
+      if (["TEXTAREA", "INPUT"].includes(e.target.tagName) && e.target.type !== "range") return;
+      const k = e.key.toLowerCase();
+      if (e.key === " ") { e.preventDefault(); toggle(); }
+      else if (k === "m") tandai("mulai");
+      else if (k === "s") tandai("selesai");
+      else if (e.key === "ArrowLeft") { e.preventDefault(); lompat(e.shiftKey ? -1 : -5); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); lompat(e.shiftKey ? 1 : 5); }
+    });
+
+    gambarDaftar();
+    gambarHasil();
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Pae 🍓</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cerita.css" />
+  <link rel="stylesheet" href="tahap4.css" />
+</head>
+<body>
+  <div id="doodles" aria-hidden="true"></div>
+  <div id="confetti" aria-hidden="true"></div>
+
+  <!-- ========== SCENE 0: GEMBOK ========== -->
+  <section class="scene active" id="scene-gembok">
+    <div class="paper">
+      <span class="tape"></span>
+      <p class="kecil">psst… ada sesuatu buat kamu</p>
+      <h1 class="judul">tapi cuma kamu yang bisa buka</h1>
+
+      <div class="gembok" id="gembok">
+        <div class="gembok-kait"></div>
+        <div class="stroberi">
+          <span class="daun"></span>
+          <span class="lubang"></span>
+        </div>
+      </div>
+
+      <form id="form-gembok" autocomplete="off">
+        <input id="input-pass" type="text" inputmode="numeric" maxlength="8"
+               placeholder="••••••••" aria-label="Password" />
+        <button type="submit" class="btn">buka 🔑</button>
+      </form>
+      <p class="petunjuk" id="petunjuk"></p>
+      <p class="pesan-salah" id="pesan-salah"></p>
+    </div>
+  </section>
+
+  <!-- ========== SCENE 1: TIUP LILIN ========== -->
+  <section class="scene" id="scene-lilin">
+    <div class="wrap-lilin">
+      <h2 class="judul judul-lilin" id="judul-lilin">make a wish dulu, terus tiup lilinnya 🕯️</h2>
+
+      <div class="kue" id="kue">
+        <div class="lilin-wrap" id="lilin-wrap">
+          <div class="lilin"><span class="api"></span><span class="asap"></span></div>
+          <div class="lilin"><span class="api"></span><span class="asap"></span></div>
+          <div class="lilin"><span class="api"></span><span class="asap"></span></div>
+        </div>
+        <div class="kue-atas">
+          <span class="krim"></span>
+          <span class="buah">🍓</span><span class="buah">🍓</span><span class="buah">🍓</span><span class="buah">🍓</span>
+        </div>
+        <div class="kue-bawah"></div>
+        <div class="piring"></div>
+      </div>
+
+      <div class="aksi-lilin" id="aksi-lilin">
+        <button class="btn" id="btn-mic">tiup lewat mic 🎤</button>
+        <p class="kecil">atau tap lilinnya</p>
+      </div>
+      <button class="btn btn-besar tersembunyi" id="btn-ke-surat">ada surat buat kamu 💌</button>
+    </div>
+  </section>
+
+  <!-- ========== SCENE 2: SURAT ========== -->
+  <section class="scene" id="scene-surat">
+    <div class="amplop" id="amplop">
+      <div class="amplop-belakang"></div>
+      <div class="amplop-kertas"></div>
+      <div class="amplop-depan"></div>
+      <div class="amplop-tutup"></div>
+      <span class="amplop-segel">🍓</span>
+    </div>
+    <p class="kecil petunjuk-amplop" id="petunjuk-amplop">tap amplopnya 💌</p>
+
+    <div class="surat tersembunyi" id="surat">
+      <span class="tape"></span>
+      <div class="surat-isi" id="surat-isi"></div>
+      <p class="kecil surat-skip" id="surat-skip">tap untuk percepat</p>
+      <button class="btn tersembunyi" id="btn-ke-cerita">lanjut 📖</button>
+    </div>
+  </section>
+
+  <!-- ========== SCENE 3: CERITA KITA ========== -->
+  <section class="scene" id="scene-cerita">
+    <div id="stage"></div>
+    <div class="paper" id="kartu-bab"></div>
+    <div id="lirik"></div>
+    <button class="btn lewati" id="btn-lewati">lewati ›</button>
+  </section>
+
+  <!-- ========== SCENE 4: TOPLES ALASAN ========== -->
+  <section class="scene" id="scene-toples">
+    <div class="t4-wrap">
+      <h2 class="judul">toples alasan 🍓</h2>
+      <p class="kecil" id="toples-info">tap toplesnya, ambil satu kertas</p>
+      <div class="toples" id="toples">
+        <div class="toples-tutup"></div>
+        <div class="toples-kaca" id="toples-kaca"></div>
+      </div>
+      <div class="paper catatan tersembunyi" id="catatan">
+        <span class="tape"></span>
+        <p id="catatan-teks"></p>
+      </div>
+      <p class="kecil" id="toples-hitung"></p>
+      <button class="btn btn-besar tersembunyi" id="btn-ke-kuis">lanjut 🎀</button>
+    </div>
+  </section>
+
+  <!-- ========== SCENE 5: KUIS ========== -->
+  <section class="scene" id="scene-kuis">
+    <div class="t4-wrap">
+      <div class="paper kuis-kartu">
+        <span class="tape"></span>
+        <p class="kecil" id="kuis-nomor"></p>
+        <h2 id="kuis-tanya"></h2>
+        <div class="pilihan" id="kuis-pilihan"></div>
+        <p class="kuis-pesan" id="kuis-pesan"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SCENE 6: KADO TERAKHIR ========== -->
+  <section class="scene" id="scene-kado">
+    <div class="t4-wrap">
+      <div class="kado-box" id="kado-box">
+        <div class="kado-badan"></div>
+        <div class="kado-tutup"></div>
+      </div>
+      <p class="kecil" id="kado-info">satu kado lagi, tap untuk buka 🎁</p>
+      <div class="paper kado-isi tersembunyi" id="kado-isi">
+        <span class="tape"></span>
+        <h2 id="kado-judul"></h2>
+        <p id="kado-petunjuk"></p>
+      </div>
+      <button class="btn btn-besar tersembunyi" id="btn-ke-credit">lanjut 🍓</button>
+    </div>
+  </section>
+
+  <!-- ========== SCENE 7: CREDIT ========== -->
+  <section class="scene" id="scene-credit">
+    <div class="t4-wrap" style="justify-content:flex-start">
+      <div id="credit-isi" style="display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:30vh"></div>
+    </div>
+  </section>
+
+  <!-- ========== MINI PLAYER ========== -->
+  <div class="player" id="player">
+    <div class="vinyl" id="vinyl"></div>
+    <div class="player-info">
+      <span class="player-judul" id="player-judul">-</span>
+      <span class="player-artis" id="player-artis">-</span>
+    </div>
+    <button class="player-btn" id="btn-play" aria-label="Play/Pause">⏸</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="cerita.js"></script>
+  <script src="tahap4.js"></script>
+</body>
+</html>
