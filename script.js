@@ -1,160 +1,181 @@
 
 // =====================================================
-//  SCRIPT — mesin web (tidak perlu diedit)
+// HBD-PAE — SCRIPT.JS
+// AUDIO ENGINE & MICROPHONE FIX
 // =====================================================
-const $ = (s) => document.querySelector(s);
-const acak = (arr) => arr[Math.floor(Math.random() * arr.length)];
-const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// ---------- PINDAH SCENE ----------
+const $ = (s) => document.querySelector(s);
+
+const acak = (arr) =>
+  arr[Math.floor(Math.random() * arr.length)];
+
+const tunggu = (ms) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+const AudioCtx =
+  window.AudioContext || window.webkitAudioContext;
+
+let keluarMic = null;
+
+// =====================================================
+// PINDAH SCENE
+// =====================================================
+
 function keScene(id) {
-  document.querySelectorAll(".scene").forEach((s) => s.classList.remove("active"));
-  $("#" + id).classList.add("active");
+  const tujuan = $("#" + id);
+  const sebelumnya = $(".scene.active");
+
+  if (!tujuan || sebelumnya === tujuan) return;
+
+  const grupMainMain = [
+    "scene-toples",
+    "scene-kuis",
+    "scene-kado"
+  ];
+
+  const musikTetap =
+    grupMainMain.includes(sebelumnya?.id) &&
+    grupMainMain.includes(id);
+
+  if (sebelumnya?.id === "scene-lilin") {
+    keluarMic?.();
+  }
+
+  // Musik toples, kuis, dan kado tetap menyambung.
+  // Scene lain menghentikan musik sebelumnya.
+
+  if (!musikTetap) {
+    Pemutar.berhenti();
+  }
+
+  document.querySelectorAll(".scene").forEach((s) => {
+    s.classList.remove("active");
+  });
+
+  tujuan.classList.add("active");
 }
 
-// ---------- TOAST ----------
+// =====================================================
+// TOAST
+// =====================================================
+
 let toastTimer;
+
 function toast(teks) {
   const t = $("#toast");
+
+  clearTimeout(toastTimer);
+
   t.textContent = teks;
   t.classList.add("tampil");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("tampil"), 3000);
+
+  toastTimer = setTimeout(() => {
+    t.classList.remove("tampil");
+  }, 3000);
 }
 
-// ---------- HIASAN MELAYANG ----------
+// =====================================================
+// HIASAN MELAYANG
+// =====================================================
+
 function buatDoodles() {
   const ikon = ["🍓", "🍓", "🤍", "💗", "🎀", "✿"];
   const wadah = $("#doodles");
   const jumlah = window.innerWidth < 700 ? 10 : 18;
+
+  wadah.innerHTML = "";
+
   for (let i = 0; i < jumlah; i++) {
     const d = document.createElement("span");
+
     d.className = "doodle";
     d.textContent = acak(ikon);
+
     d.style.left = Math.random() * 100 + "vw";
-    d.style.fontSize = 14 + Math.random() * 18 + "px";
-    d.style.animationDuration = 14 + Math.random() * 16 + "s";
-    d.style.animationDelay = -Math.random() * 30 + "s";
-    d.style.setProperty("--rot", (Math.random() > 0.5 ? 1 : -1) * 200 + "deg");
+
+    d.style.fontSize =
+      14 + Math.random() * 18 + "px";
+
+    d.style.animationDuration =
+      14 + Math.random() * 16 + "s";
+
+    d.style.animationDelay =
+      -Math.random() * 30 + "s";
+
+    d.style.setProperty(
+      "--rot",
+      (Math.random() > 0.5 ? 1 : -1) * 200 + "deg"
+    );
+
     wadah.appendChild(d);
   }
 }
 
-// ---------- CONFETTI ----------
+// =====================================================
+// CONFETTI
+// =====================================================
+
 function confetti(jumlah = 120) {
   const wadah = $("#confetti");
-  const warna = ["#e5566f", "#f9b8c8", "#fde0e7", "#7fbf7f", "#fff6e9"];
+
+  const warna = [
+    "#e5566f",
+    "#f9b8c8",
+    "#fde0e7",
+    "#7fbf7f",
+    "#fff6e9"
+  ];
+
   for (let i = 0; i < jumlah; i++) {
     const c = document.createElement("span");
+
     c.className = "cf";
+
     if (Math.random() < 0.2) {
       c.textContent = acak(["🍓", "💗", "🤍"]);
-      c.style.fontSize = 16 + Math.random() * 14 + "px";
+
+      c.style.fontSize =
+        16 + Math.random() * 14 + "px";
     } else {
-      c.style.width = 6 + Math.random() * 6 + "px";
-      c.style.height = 10 + Math.random() * 8 + "px";
+      c.style.width =
+        6 + Math.random() * 6 + "px";
+
+      c.style.height =
+        10 + Math.random() * 8 + "px";
+
       c.style.background = acak(warna);
-      c.style.borderRadius = Math.random() < 0.5 ? "50%" : "2px";
+
+      c.style.borderRadius =
+        Math.random() < 0.5 ? "50%" : "2px";
     }
+
     c.style.left = Math.random() * 100 + "vw";
-    c.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
-    c.style.animationDelay = Math.random() * 0.8 + "s";
-    c.style.setProperty("--dx", (Math.random() * 200 - 100) + "px");
-    c.style.setProperty("--rot", (Math.random() * 900 - 450) + "deg");
+
+    c.style.animationDuration =
+      2.5 + Math.random() * 2.5 + "s";
+
+    c.style.animationDelay =
+      Math.random() * 0.8 + "s";
+
+    c.style.setProperty(
+      "--dx",
+      Math.random() * 200 - 100 + "px"
+    );
+
+    c.style.setProperty(
+      "--rot",
+      Math.random() * 900 - 450 + "deg"
+    );
+
     wadah.appendChild(c);
+
     setTimeout(() => c.remove(), 6000);
   }
 }
 
 // =====================================================
-//  MUSIK KOTAK — dibuat langsung oleh browser (tanpa file)
+// FREKUENSI NADA
 // =====================================================
-const MusikKotak = {
-  ctx: null,
-  master: null,
-  timer: null,
-  aktif: false,
-  nodes: new Set(),
-
-  init() {
-    if (this.ctx) return;
-    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-    this.master = this.ctx.createGain();
-    this.master.gain.value = 0.16;
-    this.master.connect(this.ctx.destination);
-  },
-
-  // satu bunyi "ting"
-  ting(freq, waktu) {
-    const ctx = this.ctx;
-    [1, 2, 3].forEach((kali, i) => {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.value = freq * kali;
-      g.gain.setValueAtTime(0, waktu);
-      g.gain.linearRampToValueAtTime([1, 0.35, 0.12][i], waktu + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, waktu + 1.4);
-      osc.connect(g).connect(this.master);
-      this.nodes.add(osc);
-      osc.onended = () => {
-        this.nodes.delete(osc);
-        osc.disconnect();
-        g.disconnect();
-      };
-      osc.start(waktu);
-      osc.stop(waktu + 1.5);
-    });
-  },
-
-  // nada: [[namaNada, ketukan], ...] — "-" berarti jeda
-  mainkan(nada, tempo = 0.42) {
-    this.init();
-    this.stop();
-    this.ctx.resume();
-    this.aktif = true;
-
-    const satuPutaran = () => {
-      let t = this.ctx.currentTime + 0.1;
-      let total = 0;
-
-      nada.forEach(([n, ketuk]) => {
-        if (n !== "-") this.ting(FREK[n], t);
-        t += ketuk * tempo;
-        total += ketuk * tempo;
-      });
-
-      this.timer = setTimeout(
-        () => this.aktif && satuPutaran(),
-        total * 1000
-      );
-    };
-
-    satuPutaran();
-  },
-
-  stop() {
-    this.aktif = false;
-    clearTimeout(this.timer);
-
-    for (const osc of this.nodes) {
-      try {
-        osc.stop();
-      } catch {}
-      osc.disconnect();
-    }
-
-    this.nodes.clear();
-  },
-
-  jeda() {
-    this.ctx && this.ctx.suspend();
-  },
-
-  lanjut() {
-    this.ctx && this.ctx.resume();
-  },
-};
 
 const FREK = {
   F4: 349.23,
@@ -167,469 +188,1520 @@ const FREK = {
   F5: 698.46,
   G5: 783.99,
   A5: 880.0,
-  C6: 1046.5,
+  C6: 1046.5
 };
 
-// Happy Birthday (lagu domain publik)
+// =====================================================
+// HAPPY BIRTHDAY
+// =====================================================
+
 const LAGU_ULTAH = [
   ["G4", 0.75], ["G4", 0.25], ["A4", 1],
   ["G4", 1], ["C5", 1], ["B4", 2],
+
   ["G4", 0.75], ["G4", 0.25], ["A4", 1],
   ["G4", 1], ["D5", 1], ["C5", 2],
+
   ["G4", 0.75], ["G4", 0.25], ["G5", 1],
   ["E5", 1], ["C5", 1], ["B4", 1], ["A4", 2],
+
   ["F5", 0.75], ["F5", 0.25], ["E5", 1],
-  ["C5", 1], ["D5", 1], ["C5", 2], ["-", 2],
+  ["C5", 1], ["D5", 1], ["C5", 2], ["-", 2]
 ];
 
-// melodi pelan untuk layar gembok
+// =====================================================
+// MUSIK GEMBOK
+// =====================================================
+
 const LAGU_GEMBOK = [
   ["E5", 1], ["G5", 1], ["C6", 1], ["G5", 1],
   ["A4", 1], ["C5", 1], ["E5", 1], ["C5", 1],
   ["F4", 1], ["A4", 1], ["C5", 1], ["A4", 1],
-  ["G4", 1], ["B4", 1], ["D5", 1], ["B4", 1],
+  ["G4", 1], ["B4", 1], ["D5", 1], ["B4", 1]
 ];
 
 // =====================================================
-//  PEMUTAR LAGU (mp3) + MINI PLAYER
+// MUSIC BOX ENGINE
 // =====================================================
+// Menggunakan scheduler pendek.
+// Tidak menjadwalkan seluruh lagu sekaligus.
+// =====================================================
+
+const MusikKotak = {
+  ctx: null,
+  master: null,
+
+  timer: null,
+  nodes: new Set(),
+
+  aktif: false,
+  paused: false,
+
+  melody: [],
+  duration: 0,
+
+  origin: 0,
+  position: 0,
+  nextTime: 0,
+  index: 0,
+
+  init() {
+    if (!AudioCtx) {
+      throw new Error("AudioContext tidak tersedia");
+    }
+
+    if (this.ctx && this.ctx.state !== "closed") {
+      return;
+    }
+
+    this.ctx = new AudioCtx();
+
+    this.master = this.ctx.createGain();
+    this.master.gain.value = 0.16;
+
+    this.master.connect(this.ctx.destination);
+
+    this.ctx.addEventListener("statechange", () => {
+      if (Pemutar.mode === "kotak") {
+        Pemutar.sinkronTombol();
+      }
+    });
+  },
+
+  // Membuat satu nada music box.
+
+  ting(freq, waktu) {
+    if (!freq || !this.ctx || !this.master) return;
+
+    const ctx = this.ctx;
+
+    [1, 2, 3].forEach((harmonik, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+
+      osc.frequency.value = freq * harmonik;
+
+      const volume = [1, 0.35, 0.12][i];
+
+      gain.gain.setValueAtTime(0, waktu);
+
+      gain.gain.linearRampToValueAtTime(
+        volume,
+        waktu + 0.01
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        waktu + 1.4
+      );
+
+      osc.connect(gain);
+      gain.connect(this.master);
+
+      const node = { osc, gain };
+
+      this.nodes.add(node);
+
+      osc.onended = () => {
+        this.nodes.delete(node);
+
+        try {
+          osc.disconnect();
+          gain.disconnect();
+        } catch {}
+      };
+
+      osc.start(waktu);
+      osc.stop(waktu + 1.5);
+    });
+  },
+
+  // Menghentikan semua nada yang aktif
+  // maupun yang belum sempat berbunyi.
+
+  bersihkanNada() {
+    for (const node of this.nodes) {
+      try {
+        node.osc.stop();
+      } catch {}
+
+      try {
+        node.osc.disconnect();
+        node.gain.disconnect();
+      } catch {}
+    }
+
+    this.nodes.clear();
+  },
+
+  // Mengatur posisi pemutaran.
+
+  aturPosisi(posisi = 0) {
+    if (!this.duration || !this.melody.length) {
+      return;
+    }
+
+    posisi =
+      ((posisi % this.duration) + this.duration) %
+      this.duration;
+
+    this.position = posisi;
+
+    this.origin =
+      this.ctx.currentTime + 0.05 - posisi;
+
+    this.index = this.melody.findIndex(
+      (nada) => nada.start >= posisi
+    );
+
+    if (this.index === -1) {
+      this.index = 0;
+      this.origin += this.duration;
+    }
+
+    this.nextTime =
+      this.origin + this.melody[this.index].start;
+  },
+
+  // Menjadwalkan nada hanya 120 ms ke depan.
+
+  scheduler() {
+    if (
+      !this.aktif ||
+      this.paused ||
+      !this.ctx ||
+      this.ctx.state !== "running"
+    ) {
+      return;
+    }
+
+    const now = this.ctx.currentTime;
+
+    // Jika browser sempat lag atau tab tidak aktif,
+    // jangan memainkan tumpukan nada yang terlewat.
+
+    if (this.nextTime < now - 0.15) {
+      const posisi =
+        Math.max(0, now - this.origin) %
+        this.duration;
+
+      this.aturPosisi(posisi);
+    }
+
+    while (this.nextTime <= now + 0.12) {
+      const nada = this.melody[this.index];
+
+      if (nada.name !== "-") {
+        this.ting(
+          FREK[nada.name],
+          Math.max(now + 0.005, this.nextTime)
+        );
+      }
+
+      this.index++;
+
+      if (this.index >= this.melody.length) {
+        this.index = 0;
+        this.origin += this.duration;
+      }
+
+      this.nextTime =
+        this.origin + this.melody[this.index].start;
+    }
+  },
+
+  mainkan(nada, tempo = 0.42) {
+    this.stop();
+    this.init();
+
+    let total = 0;
+
+    this.melody = nada.map(([name, ketuk]) => {
+      const item = {
+        name,
+        start: total
+      };
+
+      total += ketuk * tempo;
+
+      return item;
+    });
+
+    this.duration = total;
+
+    if (!total || !this.melody.length) return;
+
+    this.aktif = true;
+    this.paused = false;
+
+    this.master.gain.value = 0.16;
+
+    this.aturPosisi(0);
+
+    this.ctx.resume().catch(() => {});
+
+    this.scheduler();
+
+    this.timer = setInterval(() => {
+      this.scheduler();
+    }, 30);
+  },
+
+  jeda() {
+    if (!this.aktif || this.paused) return;
+
+    this.position =
+      Math.max(
+        0,
+        this.ctx.currentTime - this.origin
+      ) % this.duration;
+
+    this.paused = true;
+
+    clearInterval(this.timer);
+    this.timer = null;
+
+    this.bersihkanNada();
+  },
+
+  lanjut() {
+    if (!this.aktif) return;
+
+    this.ctx.resume().catch(() => {});
+
+    if (!this.paused) return;
+
+    this.paused = false;
+
+    this.aturPosisi(this.position);
+
+    clearInterval(this.timer);
+
+    this.timer = setInterval(() => {
+      this.scheduler();
+    }, 30);
+
+    this.scheduler();
+  },
+
+  stop() {
+    this.aktif = false;
+    this.paused = false;
+
+    clearInterval(this.timer);
+
+    this.timer = null;
+
+    if (this.master) {
+      this.master.gain.value = 0;
+    }
+
+    this.bersihkanNada();
+
+    this.position = 0;
+    this.index = 0;
+  }
+};
+
+// =====================================================
+// AUDIO ENGINE UTAMA
+// =====================================================
+// Semua musik harus melalui Pemutar.
+// Hanya ada satu objek MP3 yang digunakan.
+// =====================================================
+
 const Pemutar = {
   audio: new Audio(),
-  mode: null, // "kotak" | "lagu"
-  fadeTimer: null,
+
+  mode: null,
   request: 0,
-  ready: null,
-  onTime: [], // dipakai tahap 3
+  playRequest: 0,
+
+  fadeTimer: null,
+
+  events: null,
+
+  onTime: [],
+
+  siap: false,
+  gagal: false,
+  terblokir: false,
+  inginMain: false,
+
+  mulaiAktual: 0,
+  laguAktif: null,
+
+  micLock: false,
+  kondisiMic: null,
+
+  ulangAkhir: false,
 
   tampilkan(judul, artis) {
     $("#player-judul").textContent = judul;
     $("#player-artis").textContent = artis;
+
     $("#player").classList.add("tampil");
   },
 
-  musikKotak(nada, tempo) {
-    this.berhentiLagu();
-    this.mode = "kotak";
-    MusikKotak.mainkan(nada, tempo);
-    this.tampilkan("musik kotak", "🎶");
-    this.updateTombol(true);
+  updateTombol(jalan) {
+    $("#btn-play").textContent =
+      jalan ? "⏸" : "▶";
+
+    $("#btn-play").setAttribute(
+      "aria-label",
+      jalan ? "Pause musik" : "Putar musik"
+    );
+
+    $("#vinyl").classList.toggle(
+      "muter",
+      jalan
+    );
   },
 
-  // putar lagu dari detik tertentu, dengan fade in
+  sinkronTombol() {
+    if (this.mode === "kotak") {
+      this.updateTombol(
+        MusikKotak.aktif &&
+        !MusikKotak.paused &&
+        MusikKotak.ctx?.state === "running"
+      );
+
+      return;
+    }
+
+    if (this.mode === "lagu") {
+      this.updateTombol(
+        this.siap &&
+        !this.audio.paused &&
+        !this.audio.ended &&
+        !this.audio.muted
+      );
+
+      return;
+    }
+
+    this.updateTombol(false);
+  },
+
+  // Menghentikan seluruh sumber musik.
+
+  berhenti() {
+    this.request++;
+    this.playRequest++;
+
+    this.mode = null;
+
+    this.events?.abort();
+    this.events = null;
+
+    clearInterval(this.fadeTimer);
+    this.fadeTimer = null;
+
+    MusikKotak.stop();
+
+    this.audio.muted = true;
+
+    this.audio.pause();
+
+    // Membatalkan proses loading audio lama.
+
+    this.audio.removeAttribute("src");
+    this.audio.load();
+
+    this.audio.loop = false;
+
+    this.siap = false;
+    this.gagal = false;
+    this.terblokir = false;
+    this.inginMain = false;
+
+    this.laguAktif = null;
+    this.ulangAkhir = false;
+
+    this.micLock = false;
+    this.kondisiMic = null;
+
+    this.updateTombol(false);
+  },
+
+  // Kompatibilitas dengan cerita.js.
+
+  berhentiLagu() {
+    this.berhenti();
+  },
+
+  // Memutar music box.
+
+  musikKotak(nada, tempo) {
+    this.berhenti();
+
+    this.mode = "kotak";
+
+    this.tampilkan("musik kotak", "🎶");
+
+    try {
+      MusikKotak.mainkan(nada, tempo);
+      this.sinkronTombol();
+    } catch (error) {
+      console.error("Music box:", error);
+
+      this.updateTombol(false);
+
+      toast("Musik belum bisa diputar 🎵");
+    }
+  },
+
+  // ===================================================
+  // PEMUTAR MP3
+  // ===================================================
+
   lagu(id, mulai = 0) {
     const data = CONFIG.lagu[id];
 
+    this.berhenti();
+
     if (!data) {
-      return toast("Lagu tidak ditemukan: " + id);
+      this.gagal = true;
+
+      toast("Lagu tidak ditemukan: " + id);
+
+      return;
     }
 
-    this.berhentiLagu();
-    MusikKotak.stop();
-
     const token = this.request;
+    const a = this.audio;
+
+    const controller = new AbortController();
+
+    this.events = controller;
 
     this.mode = "lagu";
-    this.audio.src = data.file;
-    this.audio.volume = 0;
+    this.laguAktif = id;
 
-    this.ready = () => {
-      if (token !== this.request) return;
+    this.mulaiAktual = Math.max(
+      0,
+      Number(mulai) || 0
+    );
 
-      this.ready = null;
+    this.siap = false;
 
-      this.audio.currentTime = Math.max(
-        0,
-        Math.min(mulai, this.audio.duration || mulai)
+    const sceneAktif = $(".scene.active")?.id;
+
+    // Musik pada scene non-cerita boleh berulang
+    // agar tidak tiba-tiba sunyi.
+
+    this.ulangAkhir = [
+      "scene-surat",
+      "scene-toples",
+      "scene-kuis",
+      "scene-kado",
+      "scene-credit"
+    ].includes(sceneAktif);
+
+    a.preload = "auto";
+
+    a.loop = false;
+
+    // Jangan keluarkan suara sebelum posisi lagu siap.
+
+    a.muted = true;
+
+    a.volume = 1;
+
+    let metadataSiap = false;
+
+    const valid = () =>
+      token === this.request &&
+      this.mode === "lagu";
+
+    const dengar = (nama, fn) => {
+      a.addEventListener(
+        nama,
+        (event) => {
+          if (valid()) fn(event);
+        },
+        {
+          signal: controller.signal
+        }
       );
     };
 
-    this.audio.addEventListener(
-      "loadedmetadata",
-      this.ready,
-      { once: true }
-    );
+    const errorLagu = (pesan) => {
+      if (!valid() || this.gagal) return;
 
-    this.tampilkan(data.judul, data.artis);
+      this.gagal = true;
+      this.inginMain = false;
 
-    this.audio.play().then(() => {
-      if (token === this.request) {
-        this.fade(1, 850);
+      a.muted = true;
+      a.pause();
+
+      this.updateTombol(false);
+
+      toast(pesan);
+
+      console.error(
+        "Audio error:",
+        data.file,
+        a.error
+      );
+    };
+
+    const cekSiap = () => {
+      if (
+        !valid() ||
+        !metadataSiap ||
+        a.seeking ||
+        this.gagal
+      ) {
+        return;
       }
-    }).catch(() => {
-      if (token === this.request) {
-        this.audio.volume = 1;
-        this.updateTombol(false);
-      }
-    });
-  },
 
-  fade(target, durasi) {
-    clearInterval(this.fadeTimer);
+      if (a.readyState < 2) return;
 
-    return new Promise((selesai) => {
-      const awal = this.audio.volume;
-      const langkah = 30;
-      let i = 0;
+      this.siap = true;
 
-      this.fadeTimer = setInterval(() => {
-        i++;
+      a.muted = false;
 
-        this.audio.volume = Math.min(
-          1,
-          Math.max(
-            0,
-            awal + (target - awal) * (i / langkah)
-          )
+      this.sinkronTombol();
+    };
+
+    dengar("loadedmetadata", () => {
+      metadataSiap = true;
+
+      if (
+        Number.isFinite(a.duration) &&
+        this.mulaiAktual >= a.duration
+      ) {
+        errorLagu(
+          "Detik awal melebihi durasi lagu 🎵"
         );
 
-        if (i >= langkah) {
-          clearInterval(this.fadeTimer);
-          selesai();
+        return;
+      }
+
+      try {
+        // Terapkan detik dari config.js.
+
+        if (
+          Math.abs(
+            a.currentTime - this.mulaiAktual
+          ) > 0.15
+        ) {
+          a.currentTime = this.mulaiAktual;
         }
-      }, durasi / langkah);
+      } catch (error) {
+        console.error(error);
+
+        errorLagu(
+          "Posisi awal lagu tidak bisa dimuat 🎵"
+        );
+
+        return;
+      }
+
+      cekSiap();
     });
+
+    dengar("seeked", cekSiap);
+
+    dengar("loadeddata", cekSiap);
+
+    dengar("canplay", cekSiap);
+
+    dengar("playing", () => {
+      this.terblokir = false;
+
+      cekSiap();
+
+      this.sinkronTombol();
+    });
+
+    dengar("play", () => {
+      this.sinkronTombol();
+    });
+
+    dengar("pause", () => {
+      this.sinkronTombol();
+    });
+
+    dengar("timeupdate", () => {
+      if (!this.siap) return;
+
+      this.onTime.forEach((fn) => {
+        try {
+          fn(a.currentTime);
+        } catch (error) {
+          console.error(error);
+        }
+      });
+    });
+
+    dengar("ended", () => {
+      this.updateTombol(false);
+
+      if (
+        this.ulangAkhir &&
+        this.inginMain &&
+        !this.gagal
+      ) {
+        this.mainAudio();
+      }
+    });
+
+    dengar("error", () => {
+      errorLagu(
+        "Lagu gagal dimuat: " + data.judul
+      );
+    });
+
+    this.tampilkan(
+      data.judul,
+      data.artis
+    );
+
+    // Listener dipasang sebelum file dimuat.
+
+    a.src = data.file;
+
+    a.load();
+
+    // Terapkan posisi awal sedini mungkin.
+
+    try {
+      a.currentTime = this.mulaiAktual;
+    } catch {}
+
+    this.mainAudio();
   },
 
-  berhentiLagu() {
-    this.request++;
+  // ===================================================
+  // PLAY MP3 DENGAN PENGAMAN REQUEST
+  // ===================================================
 
-    if (this.ready) {
-      this.audio.removeEventListener(
-        "loadedmetadata",
-        this.ready
-      );
+  mainAudio() {
+    if (
+      this.mode !== "lagu" ||
+      this.gagal ||
+      this.micLock
+    ) {
+      return;
     }
 
-    this.ready = null;
-    clearInterval(this.fadeTimer);
-    this.audio.pause();
+    const token = this.request;
+
+    const playToken = ++this.playRequest;
+
+    const a = this.audio;
+
+    this.inginMain = true;
+    this.terblokir = false;
+
+    if (a.ended) {
+      this.siap = false;
+
+      a.muted = true;
+
+      try {
+        a.currentTime = this.mulaiAktual;
+      } catch {
+        this.gagal = true;
+        this.inginMain = false;
+
+        return;
+      }
+    }
+
+    const gagalPlay = (error) => {
+      if (
+        token !== this.request ||
+        playToken !== this.playRequest
+      ) {
+        return;
+      }
+
+      if (error?.name === "AbortError") {
+        return;
+      }
+
+      if (error?.name === "NotAllowedError") {
+        this.terblokir = true;
+        this.inginMain = false;
+
+        toast("Tap ▶ untuk memutar musik 🎵");
+      } else {
+        this.gagal = true;
+        this.inginMain = false;
+
+        toast("Musik belum bisa diputar 🎵");
+      }
+
+      this.updateTombol(false);
+
+      console.error("Play error:", error);
+    };
+
+    try {
+      Promise.resolve(a.play())
+        .then(() => {
+          if (
+            token !== this.request ||
+            playToken !== this.playRequest ||
+            this.mode !== "lagu"
+          ) {
+            return;
+          }
+
+          this.sinkronTombol();
+        })
+        .catch(gagalPlay);
+    } catch (error) {
+      gagalPlay(error);
+    }
   },
+
+  // ===================================================
+  // PAUSE MP3
+  // ===================================================
+
+  pauseAudio() {
+    this.playRequest++;
+
+    this.inginMain = false;
+
+    this.audio.pause();
+
+    this.updateTombol(false);
+  },
+
+  // ===================================================
+  // MINI PLAYER
+  // ===================================================
 
   toggle() {
+    if (this.micLock) {
+      toast(
+        "Musiknya istirahat dulu, tiup lilinnya yaa 🕯️"
+      );
+
+      return;
+    }
+
     if (this.mode === "kotak") {
-      const jalan = MusikKotak.ctx.state === "running";
+      if (
+        MusikKotak.paused ||
+        MusikKotak.ctx?.state !== "running"
+      ) {
+        MusikKotak.lanjut();
+      } else {
+        MusikKotak.jeda();
+      }
 
-      jalan
-        ? MusikKotak.jeda()
-        : MusikKotak.lanjut();
+      this.sinkronTombol();
 
-      this.updateTombol(!jalan);
+      return;
+    }
 
-    } else if (this.mode === "lagu") {
+    if (this.mode === "lagu") {
+      if (this.gagal && this.laguAktif) {
+        this.lagu(
+          this.laguAktif,
+          this.mulaiAktual
+        );
 
-      this.audio.paused
-        ? this.audio.play().catch(() =>
-            toast("Tap lagi untuk memutar musik 🎵")
-          )
-        : this.audio.pause();
+        return;
+      }
+
+      if (
+        this.inginMain &&
+        !this.audio.ended
+      ) {
+        this.pauseAudio();
+      } else {
+        this.mainAudio();
+      }
     }
   },
 
-  updateTombol(jalan) {
-    $("#btn-play").textContent = jalan ? "⏸" : "▶";
-    $("#vinyl").classList.toggle("muter", jalan);
+  // ===================================================
+  // JEDA OTOMATIS SAAT MICROPHONE AKTIF
+  // ===================================================
+
+  kunciMic() {
+    if (this.micLock) return;
+
+    this.kondisiMic = {
+      request: this.request,
+      mode: this.mode,
+
+      jalan:
+        this.mode === "kotak"
+          ? MusikKotak.aktif &&
+            !MusikKotak.paused
+          : this.inginMain
+    };
+
+    this.micLock = true;
+
+    if (this.mode === "kotak") {
+      MusikKotak.jeda();
+    }
+
+    if (this.mode === "lagu") {
+      this.pauseAudio();
+    }
+
+    this.updateTombol(false);
   },
-};
 
-Pemutar.audio.addEventListener("play", () => {
-  Pemutar.updateTombol(true);
-});
+  bukaMic(lanjutkan = true) {
+    if (!this.micLock) return;
 
-Pemutar.audio.addEventListener("pause", () => {
-  Pemutar.updateTombol(false);
-});
+    const kondisi = this.kondisiMic;
 
-Pemutar.audio.addEventListener("timeupdate", () => {
-  Pemutar.onTime.forEach((fn) => {
-    fn(Pemutar.audio.currentTime);
-  });
-});
+    this.micLock = false;
+    this.kondisiMic = null;
 
-Pemutar.audio.addEventListener("error", () => {
-  if (Pemutar.mode === "lagu") {
-    toast(
-      "File lagu tidak ketemu: " +
-      Pemutar.audio.src.split("/").pop()
-    );
+    if (
+      !lanjutkan ||
+      !kondisi ||
+      !kondisi.jalan ||
+      kondisi.request !== this.request ||
+      kondisi.mode !== this.mode
+    ) {
+      this.sinkronTombol();
+
+      return;
+    }
+
+    if (this.mode === "kotak") {
+      MusikKotak.lanjut();
+    } else if (this.mode === "lagu") {
+      this.mainAudio();
+    }
+
+    this.sinkronTombol();
   }
-});
+};
 
 $("#btn-play").addEventListener("click", () => {
   Pemutar.toggle();
 });
 
 // =====================================================
-//  SCENE 0 — GEMBOK
+// SCENE 0 — GEMBOK
 // =====================================================
+
 function initGembok() {
-  $("#petunjuk").textContent = CONFIG.petunjukPassword;
+  $("#petunjuk").textContent =
+    CONFIG.petunjukPassword;
 
   const input = $("#input-pass");
+
   const gembok = $("#gembok");
+
+  const form = $("#form-gembok");
 
   let salahKe = 0;
   let musikMulai = false;
   let membuka = false;
 
-  // Musik mulai saat pertama menyentuh kolom password.
-  // Browser melarang suara sebelum ada interaksi.
   const mulaiMusik = () => {
-    if (musikMulai) return;
+    if (
+      membuka ||
+      !$("#scene-gembok").classList.contains("active")
+    ) {
+      return;
+    }
 
-    musikMulai = true;
-    Pemutar.musikKotak(LAGU_GEMBOK, 0.38);
+    if (!musikMulai) {
+      musikMulai = true;
+
+      Pemutar.musikKotak(
+        LAGU_GEMBOK,
+        0.38
+      );
+
+      return;
+    }
+
+    // Membantu browser yang memblokir AudioContext
+    // ketika input hanya mendapatkan focus.
+
+    if (
+      Pemutar.mode === "kotak" &&
+      MusikKotak.aktif &&
+      !MusikKotak.paused &&
+      MusikKotak.ctx?.state !== "running"
+    ) {
+      MusikKotak.lanjut();
+    }
   };
 
+  input.addEventListener("pointerdown", mulaiMusik);
+
   input.addEventListener("focus", mulaiMusik);
+
   input.addEventListener("keydown", mulaiMusik);
 
   input.addEventListener("input", () => {
-    input.value = input.value.replace(/\D/g, "");
+    input.value =
+      input.value.replace(/\D/g, "");
   });
 
-  $("#form-gembok").addEventListener("submit", (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
 
     if (membuka) return;
 
-    mulaiMusik();
-
     if (input.value === CONFIG.password) {
+      // Kunci submit supaya tidak dapat dipanggil ulang.
 
       membuka = true;
 
       input.disabled = true;
-      $("#form-gembok button").disabled = true;
 
-      MusikKotak.stop();
+      form.querySelector("button").disabled = true;
+
+      // Hentikan semua suara dari halaman gembok.
+
+      Pemutar.berhenti();
 
       $("#pesan-salah").textContent = "";
 
       gembok.classList.add("terbuka");
+
       input.blur();
+
+      // Membuka AudioContext dari interaksi pengguna.
+
+      try {
+        MusikKotak.init();
+
+        MusikKotak.ctx.resume().catch(() => {});
+      } catch {}
 
       setTimeout(() => {
         keScene("scene-lilin");
-        Pemutar.musikKotak(LAGU_ULTAH, 0.42);
+
+        Pemutar.musikKotak(
+          LAGU_ULTAH,
+          0.42
+        );
       }, 1200);
 
-    } else {
-
-      $("#pesan-salah").textContent =
-        CONFIG.pesanSalah[
-          salahKe % CONFIG.pesanSalah.length
-        ];
-
-      salahKe++;
-
-      gembok.classList.remove("goyang");
-      void gembok.offsetWidth;
-      gembok.classList.add("goyang");
-
-      input.value = "";
+      return;
     }
+
+    mulaiMusik();
+
+    const pesan = CONFIG.pesanSalah || [];
+
+    $("#pesan-salah").textContent =
+      pesan.length
+        ? pesan[salahKe % pesan.length]
+        : "Coba lagi yaa sayang 🤍";
+
+    salahKe++;
+
+    gembok.classList.remove("goyang");
+
+    void gembok.offsetWidth;
+
+    gembok.classList.add("goyang");
+
+    input.value = "";
   });
 }
 
 // =====================================================
-//  SCENE 1 — TIUP LILIN
+// SCENE 1 — TIUP LILIN
 // =====================================================
-function initLilin() {
+// Tiupan pertama  : gagal
+// Tiupan kedua    : gagal
+// Tiupan ketiga   : seluruh lilin mati
+// =====================================================
 
+function initLilin() {
   let sudahDitiup = false;
-  let streamMic = null;
-  let ctx = null;
-  let raf = 0;
+
   let hitung = 0;
 
-  const stopMic = () => {
+  let streamMic = null;
+  let ctxMic = null;
+  let raf = 0;
+
+  let micAktif = false;
+  let micRequest = 0;
+
+  let tiupTerakhir = -Infinity;
+
+  const btnMic = $("#btn-mic");
+
+  const status = $("#status-tiup");
+
+  const wrap = $("#lilin-wrap");
+
+  const apiLilin =
+    document.querySelectorAll(".lilin .api");
+
+  const sceneAktif = () =>
+    $("#scene-lilin").classList.contains("active");
+
+  // ===================================================
+  // MATIKAN MICROPHONE
+  // ===================================================
+
+  function stopMic(lanjutMusik = true) {
+    micRequest++;
+
+    micAktif = false;
 
     cancelAnimationFrame(raf);
 
+    raf = 0;
+
     if (streamMic) {
-      streamMic.getTracks().forEach(t => t.stop());
+      streamMic.getTracks().forEach((track) => {
+        track.onended = null;
+
+        track.stop();
+      });
+
+      streamMic = null;
     }
 
-    if (ctx && ctx.state !== "closed") {
-      ctx.close().catch(() => {});
+    if (ctxMic) {
+      if (ctxMic.state !== "closed") {
+        ctxMic.close().catch(() => {});
+      }
+
+      ctxMic = null;
     }
-  };
 
-  const tiup = () => {
+    apiLilin.forEach((a) => {
+      a.style.removeProperty("--besar");
+    });
 
-    if (sudahDitiup) return;
+    if (!sudahDitiup) {
+      btnMic.disabled = false;
+
+      btnMic.textContent = "tiup lewat mic 🎤";
+    }
+
+    Pemutar.bukaMic(lanjutMusik);
+  }
+
+  keluarMic = () => stopMic(false);
+
+  // ===================================================
+  // HITUNG TIUPAN
+  // ===================================================
+
+  function tiup() {
+    if (sudahDitiup || !sceneAktif()) return;
+
+    const now = performance.now();
+
+    // Mencegah satu tiupan atau tap
+    // langsung dihitung beberapa kali.
+
+    if (now - tiupTerakhir < 350) return;
+
+    tiupTerakhir = now;
 
     hitung++;
 
-    $("#status-tiup").textContent = [
-      "",
-      "ups belum mati! sekali lagi 🤭 (1/3)",
-      "dikit lagiii 💗 (2/3)",
-      "yeayyy! (3/3)"
-    ][hitung];
-
-    const wrap = $("#lilin-wrap");
-
     wrap.classList.remove("hembus");
+
     void wrap.offsetWidth;
+
     wrap.classList.add("hembus");
 
-    // Tiupan pertama dan kedua belum memadamkan lilin.
-    if (hitung < 3) return;
+    // Tiupan pertama.
 
-    // Tiupan ketiga berhasil.
+    if (hitung === 1) {
+      status.textContent =
+        "ehh belum mati nihh 🤭 tiup lagiii (1/3)";
+
+      return;
+    }
+
+    // Tiupan kedua.
+
+    if (hitung === 2) {
+      status.textContent =
+        "dikit lagiii sayanggg 🥹💗 (2/3)";
+
+      return;
+    }
+
+    // Tiupan ketiga.
+
     sudahDitiup = true;
 
-    stopMic();
+    status.textContent =
+      "YEAYYY BERHASIL!! 🥳🎂 (3/3)";
 
-    // Padamkan lilin satu per satu.
-    document.querySelectorAll(".lilin").forEach((l, i) => {
-      setTimeout(() => {
-        l.classList.add("mati");
-      }, i * 180);
-    });
+    stopMic(true);
+
+    btnMic.disabled = true;
+
+    $("#btn-tap-tiup").disabled = true;
+
+    document.querySelectorAll(".lilin")
+      .forEach((lilin, i) => {
+        setTimeout(() => {
+          lilin.classList.add("mati");
+        }, i * 180);
+      });
 
     setTimeout(() => {
-
       confetti(140);
 
-      const j = $("#judul-lilin");
+      const judul = $("#judul-lilin");
 
-      j.textContent = `Happy Birthday, ${CONFIG.panggilan}! 🍓`;
-      j.classList.add("ultah");
+      judul.textContent =
+        `Happy Birthday, ${CONFIG.panggilan}! 🍓`;
 
-      $("#aksi-lilin").classList.add("tersembunyi");
+      judul.classList.add("ultah");
 
+      $("#aksi-lilin").classList.add(
+        "tersembunyi"
+      );
     }, 700);
 
     setTimeout(() => {
-      $("#btn-ke-surat").classList.remove("tersembunyi");
+      $("#btn-ke-surat").classList.remove(
+        "tersembunyi"
+      );
     }, 2600);
-  };
+  }
 
-  // Tap langsung pada lilin.
-  $("#lilin-wrap").addEventListener("click", tiup);
+  // ===================================================
+  // TIUP MANUAL
+  // ===================================================
 
-  // Alternatif tiup manual.
-  $("#btn-tap-tiup").addEventListener("click", tiup);
+  wrap.addEventListener("click", tiup);
 
-  // Tiup lewat microphone.
-  $("#btn-mic").addEventListener("click", async () => {
+  $("#btn-tap-tiup").addEventListener(
+    "click",
+    tiup
+  );
 
-    const btn = $("#btn-mic");
+  // ===================================================
+  // TIUP LEWAT MICROPHONE
+  // ===================================================
 
-    if (btn.disabled || sudahDitiup) return;
+  btnMic.addEventListener("click", async () => {
+    if (sudahDitiup || !sceneAktif()) return;
 
-    btn.disabled = true;
+    if (micAktif) {
+      stopMic(true);
+
+      status.textContent =
+        `Mic dimatikan, bisa tiup manual yaa (${hitung}/3)`;
+
+      return;
+    }
+
+    if (btnMic.disabled) return;
+
+    if (
+      !navigator.mediaDevices?.getUserMedia ||
+      !AudioCtx
+    ) {
+      toast(
+        "Mic memerlukan HTTPS atau localhost. Pakai tiup manual yaa 🕯️"
+      );
+
+      return;
+    }
+
+    const token = ++micRequest;
+
+    const valid = () =>
+      token === micRequest &&
+      sceneAktif() &&
+      !sudahDitiup;
+
+    btnMic.disabled = true;
+
+    btnMic.textContent =
+      "menyiapkan mic... 🎤";
+
+    status.textContent =
+      "izinkan microphone dulu yaa 🤍";
+
+    // Jeda musik agar suara speaker
+    // tidak terdeteksi sebagai tiupan.
+
+    Pemutar.kunciMic();
 
     try {
+      // Buat AudioContext ketika tombol diklik.
 
-      streamMic = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          noiseSuppression: false,
-          echoCancellation: false,
-          autoGainControl: false
+      const context = new AudioCtx();
+
+      ctxMic = context;
+
+      const resumePromise = context.resume()
+        .catch(() => {});
+
+      const stream =
+        await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false,
+            channelCount: 1
+          }
+        });
+
+      // Jika pengguna pindah scene ketika izin mic
+      // masih diproses, langsung lepaskan stream.
+
+      if (!valid()) {
+        stream.getTracks().forEach((t) => t.stop());
+
+        if (context.state !== "closed") {
+          context.close().catch(() => {});
         }
-      });
 
-      if (sudahDitiup) {
-        stopMic();
         return;
       }
 
-    } catch {
+      streamMic = stream;
 
-      btn.disabled = false;
+      await Promise.race([
+        resumePromise,
+        tunggu(1200)
+      ]);
 
-      toast("Mic tidak bisa dipakai, tap lilinnya aja ya 🕯️");
+      if (!valid()) return;
 
-      return;
-    }
-
-    $("#btn-mic").textContent = "tiup sekarang! 🌬️";
-
-    ctx = new (
-      window.AudioContext ||
-      window.webkitAudioContext
-    )();
-
-    await ctx.resume().catch(() => {});
-
-    const analyser = ctx.createAnalyser();
-
-    analyser.fftSize = 512;
-
-    ctx.createMediaStreamSource(streamMic).connect(analyser);
-
-    const data = new Uint8Array(analyser.fftSize);
-
-    let kuatSejak = null;
-    let quiet = null;
-    let armed = true;
-
-    const cek = () => {
-
-      if (sudahDitiup) return;
-
-      analyser.getByteTimeDomainData(data);
-
-      let jumlah = 0;
-
-      for (const v of data) {
-        jumlah += ((v - 128) / 128) ** 2;
+      if (context.state !== "running") {
+        throw new Error(
+          "Microphone AudioContext belum aktif"
+        );
       }
 
-      const volume = Math.sqrt(jumlah / data.length);
+      const analyser =
+        context.createAnalyser();
 
-      // Api bergoyang semakin kencang saat ditiup.
-      document.querySelectorAll(".api").forEach((a) => {
-        a.style.setProperty(
-          "--besar",
-          Math.max(0.5, 1 - volume * 2).toFixed(2)
-        );
+      analyser.fftSize = 1024;
+
+      const sumber =
+        context.createMediaStreamSource(stream);
+
+      sumber.connect(analyser);
+
+      // Tidak disambungkan ke speaker.
+      // Mencegah feedback suara microphone.
+
+      const data =
+        new Float32Array(analyser.fftSize);
+
+      micAktif = true;
+
+      btnMic.disabled = false;
+
+      btnMic.textContent = "matikan mic 🎤";
+
+      status.textContent =
+        "bentar, mic lagi siap-siap 🤍";
+
+      stream.getAudioTracks().forEach((track) => {
+        track.onended = () => {
+          if (!valid()) return;
+
+          stopMic(true);
+
+          toast("Mic terputus, coba lagi yaa 🎤");
+        };
       });
 
-      // Sensitivitas dibuat lebih ringan.
-      if (volume > 0.018) {
+      // =================================================
+      // KALIBRASI SENSITIVITAS MICROPHONE
+      // =================================================
 
-        quiet = null;
+      const mulaiKalibrasi = performance.now();
 
-        kuatSejak = kuatSejak || performance.now();
+      const sampel = [];
 
-        if (
-          armed &&
-          performance.now() - kuatSejak > 65
-        ) {
-          armed = false;
-          tiup();
+      let kalibrasiSelesai = false;
+
+      let noiseFloor = 0.002;
+
+      let kuatSejak = null;
+      let tenangSejak = null;
+
+      let armed = true;
+
+      let ambangTiup = 0.007;
+      let ambangLepas = 0.004;
+
+      function bacaVolume() {
+        analyser.getFloatTimeDomainData(data);
+
+        let mean = 0;
+
+        for (const nilai of data) {
+          mean += nilai;
         }
 
-      } else {
+        mean /= data.length;
 
-        kuatSejak = null;
+        let jumlah = 0;
 
-        quiet = quiet || performance.now();
-
-        // Memberikan jeda agar satu tiupan
-        // tidak langsung terhitung tiga kali.
-        if (performance.now() - quiet > 150) {
-          armed = true;
+        for (const nilai of data) {
+          jumlah += (nilai - mean) ** 2;
         }
+
+        return Math.sqrt(jumlah / data.length);
       }
 
-      if (!sudahDitiup) {
+      // =================================================
+      // LOOP DETEKSI TIUPAN
+      // =================================================
+
+      function cek() {
+        if (!valid() || !micAktif) return;
+
+        const now = performance.now();
+
+        const volume = bacaVolume();
+
+        // Mengukur suara lingkungan selama 400 ms.
+
+        if (!kalibrasiSelesai) {
+          sampel.push(volume);
+
+          if (now - mulaiKalibrasi < 400) {
+            raf = requestAnimationFrame(cek);
+
+            return;
+          }
+
+          sampel.sort((a, b) => a - b);
+
+          noiseFloor =
+            sampel[
+              Math.floor(sampel.length * 0.4)
+            ] || 0.002;
+
+          kalibrasiSelesai = true;
+
+          status.textContent =
+            `tiup pelan ajaa sayang 🌬️ (${hitung}/3)`;
+        }
+
+        // Ambang mengikuti suara lingkungan.
+
+        ambangTiup = Math.max(
+          0.007,
+          noiseFloor * 1.65,
+          noiseFloor + 0.004
+        );
+
+        ambangLepas = Math.max(
+          0.003,
+          noiseFloor * 1.2,
+          ambangTiup * 0.65
+        );
+
+        // Api mengecil ketika mendeteksi suara tiupan.
+
+        apiLilin.forEach((a) => {
+          a.style.setProperty(
+            "--besar",
+            Math.max(
+              0.35,
+              1 - volume * 8
+            ).toFixed(2)
+          );
+        });
+
+        if (volume >= ambangTiup) {
+          tenangSejak = null;
+
+          if (kuatSejak === null) {
+            kuatSejak = now;
+          }
+
+          // Tiupan ringan sekitar 45 ms
+          // sudah dapat dihitung.
+
+          if (
+            armed &&
+            now - kuatSejak >= 45 &&
+            now - tiupTerakhir >= 350
+          ) {
+            armed = false;
+
+            tiup();
+
+            if (sudahDitiup) return;
+          }
+        } else {
+          kuatSejak = null;
+
+          if (volume <= ambangLepas) {
+            if (tenangSejak === null) {
+              tenangSejak = now;
+            }
+
+            // Kalibrasi perlahan mengikuti
+            // perubahan suara di sekitar pengguna.
+
+            noiseFloor =
+              noiseFloor * 0.995 +
+              volume * 0.005;
+
+            // Harus berhenti meniup sebentar
+            // sebelum tiupan berikutnya dihitung.
+
+            if (now - tenangSejak >= 150) {
+              armed = true;
+            }
+          } else {
+            tenangSejak = null;
+          }
+        }
+
         raf = requestAnimationFrame(cek);
       }
-    };
 
-    cek();
+      cek();
+
+    } catch (error) {
+      if (!valid()) return;
+
+      console.error(
+        "Microphone error:",
+        error
+      );
+
+      stopMic(true);
+
+      status.textContent =
+        `tiup manual juga boleh kok 🤍 (${hitung}/3)`;
+
+      toast(
+        "Mic tidak bisa digunakan, tap lilinnya aja yaa 🕯️"
+      );
+    }
   });
 
-  $("#btn-ke-surat").addEventListener("click", () => {
+  // ===================================================
+  // LANJUT KE SURAT
+  // ===================================================
 
-    if ($("#scene-surat").classList.contains("active")) {
-      return;
-    }
+  $("#btn-ke-surat").addEventListener("click", () => {
+    if (!sceneAktif() || !sudahDitiup) return;
+
+    stopMic(false);
 
     keScene("scene-surat");
 
@@ -641,25 +1713,27 @@ function initLilin() {
 }
 
 // =====================================================
-//  SCENE 2 — SURAT
+// SCENE 2 — SURAT
 // =====================================================
-function initSurat() {
 
+function initSurat() {
   const amplop = $("#amplop");
+
   const isi = $("#surat-isi");
 
   let sudahBuka = false;
   let percepat = false;
 
   amplop.addEventListener("click", async () => {
-
     if (sudahBuka) return;
 
     sudahBuka = true;
 
     amplop.classList.add("buka");
 
-    $("#petunjuk-amplop").classList.add("tersembunyi");
+    $("#petunjuk-amplop").classList.add(
+      "tersembunyi"
+    );
 
     await tunggu(1500);
 
@@ -671,41 +1745,38 @@ function initSurat() {
   });
 
   $("#surat").addEventListener("click", (e) => {
-
     if (e.target.id !== "btn-ke-cerita") {
       percepat = true;
     }
   });
 
   async function ketik(teks, elemen) {
-
     const kursor = document.createElement("span");
 
     kursor.className = "kursor-ketik";
 
     elemen.appendChild(kursor);
 
-    for (const huruf of teks) {
-
+    for (const huruf of String(teks ?? "")) {
       kursor.before(huruf);
 
       if (!percepat) {
-
-        const jeda = ".,!?…".includes(huruf)
-          ? 260
-          : 38;
+        const jeda =
+          ".,!?…".includes(huruf)
+            ? 260
+            : 38;
 
         await tunggu(jeda);
       }
 
-      $("#surat").scrollTop = $("#surat").scrollHeight;
+      $("#surat").scrollTop =
+        $("#surat").scrollHeight;
     }
 
     kursor.remove();
   }
 
   async function ketikSurat() {
-
     const s = CONFIG.surat;
 
     const bagian = [
@@ -715,7 +1786,6 @@ function initSurat() {
     ];
 
     for (let i = 0; i < bagian.length; i++) {
-
       await ketik(
         bagian[i] +
         (i < bagian.length - 1 ? "\n\n" : ""),
@@ -733,26 +1803,59 @@ function initSurat() {
 
     isi.appendChild(ttd);
 
-    await ketik(s.tandaTangan, ttd);
+    await ketik(
+      s.tandaTangan,
+      ttd
+    );
 
-    $("#surat-skip").classList.add("tersembunyi");
+    $("#surat-skip").classList.add(
+      "tersembunyi"
+    );
 
-    $("#btn-ke-cerita").classList.remove("tersembunyi");
+    $("#btn-ke-cerita").classList.remove(
+      "tersembunyi"
+    );
 
-    $("#surat").scrollTop = $("#surat").scrollHeight;
+    $("#surat").scrollTop =
+      $("#surat").scrollHeight;
   }
 
   $("#btn-ke-cerita").addEventListener("click", () => {
+    if (
+      !$("#scene-surat").classList.contains("active")
+    ) {
+      return;
+    }
+
     keScene("scene-cerita");
   });
 }
 
 // =====================================================
-//  JALANKAN WEBSITE
+// PEMBERSIHAN RESOURCE SAAT MENUTUP HALAMAN
 // =====================================================
-document.title = `Untuk ${CONFIG.panggilan} 🍓`;
+
+window.addEventListener("pagehide", () => {
+  keluarMic?.();
+
+  Pemutar.berhenti();
+});
+
+// =====================================================
+// JALANKAN WEBSITE
+// =====================================================
+
+document.title =
+  `Untuk ${CONFIG.panggilan} 🍓`;
 
 buatDoodles();
+
 initGembok();
+
 initLilin();
+
 initSurat();
+
+// =====================================================
+// END OF SCRIPT
+// =====================================================

@@ -1,4 +1,3 @@
-
 /* =========================================
    TAHAP 3 — CERITA KITA
    ========================================= */
@@ -847,6 +846,106 @@ body.badai #lirik span {
       scale(1)
       rotate(var(--rot));
 
+  }
+
+}
+
+/* =========================================
+   TITIK NADIR — HUJAN REDA, LANGIT MENGHANGAT
+   ========================================= */
+
+#stage {
+  transition: opacity .7s, filter 6s ease;
+}
+
+body.badai.tenang {
+  background-color: #cfc6cb;
+  transition: background-color 8s ease;
+}
+
+body.badai.tenang #stage,
+body.badai.tenang #kartu-bab {
+  filter: grayscale(0);
+}
+
+body.badai.tenang #lirik span {
+  color: var(--stroberi-tua);
+  text-shadow: 0 2px 0 #fff, 0 0 18px rgba(255, 255, 255, .95);
+}
+
+/* hujan menipis sampai hilang */
+.hujan {
+  transition: opacity 7s ease;
+}
+
+#stage.reda .hujan {
+  opacity: 0;
+}
+
+/* foto: satu per satu, di tengah, muncul pelan lalu pudar */
+.pol.nadir {
+  left: 50%;
+  top: 40%;
+  width: clamp(150px, 42vw, 230px);
+  opacity: 0;
+  z-index: 2;
+  animation: nadir-siklus 7.2s ease-in-out both;
+}
+
+@keyframes nadir-siklus {
+
+  0% {
+    opacity: 0;
+    filter: grayscale(1) brightness(.7) blur(5px);
+    transform: translate(-50%, -44%) rotate(var(--rot)) scale(.94);
+  }
+
+  25% {
+    opacity: .95;
+    filter: grayscale(.8) brightness(.85) blur(0);
+  }
+
+  70% {
+    opacity: .95;
+    filter: grayscale(.1) brightness(1) blur(0);
+  }
+
+  100% {
+    opacity: 0;
+    filter: grayscale(0) brightness(1.05) blur(2px);
+    transform: translate(-50%, -56%) rotate(var(--rot)) scale(1.03);
+  }
+
+}
+
+/* cahaya kecil naik pelan */
+.cahaya-nadir {
+  position: absolute;
+  bottom: -20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7d6, rgba(255, 220, 160, 0));
+  box-shadow: 0 0 12px 4px rgba(255, 226, 170, .55);
+  opacity: 0;
+  pointer-events: none;
+  animation: cahaya-naik linear infinite;
+}
+
+@keyframes cahaya-naik {
+
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  20%, 70% {
+    opacity: .85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-85vh) translateX(24px);
   }
 
 }

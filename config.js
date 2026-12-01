@@ -139,7 +139,7 @@ const CONFIG = {
     {
       judul: "Awal kenal",
       mood: "manis",
-      tulisan: "Tulis kalimat pendek…",
+      tulisan: "Pertama kali kita kenal, aku langsung suka sama kamu 🥹",
 
       potongan: [
 
@@ -165,7 +165,7 @@ const CONFIG = {
     {
       judul: "Jatuh cinta",
       mood: "senang",
-      tulisan: "Tulis kalimat pendek…",
+      tulisan: "Pertama kali aku kenal kamu aku udah jatuh cinta sama kamu, tapi aku malu buat bilang ke kamu, dan masih menjadi milik orang lain 🥹",
 
       potongan: [
 
@@ -187,7 +187,7 @@ const CONFIG = {
     {
       judul: "Jarak",
       mood: "jarak",
-      tulisan: "",
+      tulisan: "Kita jauh, tapi hati tetap dekat 🤍",
 
       potongan: [
 
@@ -318,8 +318,8 @@ const CONFIG = {
   // =====================================================
 
   alasan: [
-    "Tulis alasan pertama…",
-    "Tulis alasan kedua…",
+    "Hehe ngak ada alasan aku untuk mencintai kamu, karena aku memang sayang sama kamu 🥹",
+    "Hihi apaa yaa alasannyaa, engga taww memangg kamuu yang aku cintaa 🥹",
   ],
 
   // =====================================================

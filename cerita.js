@@ -1,4 +1,3 @@
-
 // =====================================================
 // CERITA KITA — TAHAP 3
 // Foto per bab otomatis dibagi dari 001..226
@@ -122,7 +121,9 @@ const Cerita = (() => {
     // Foto kotak atau polaroid tetap bertumpuk.
     // Tidak ada lagi batas maksimal 16 foto.
 
-    if (hidup && !kelas.includes("pol")) {
+    // Polaroid "jatuh" memang dibiarkan menumpuk di bawah layar.
+    // Selain itu, kalau diberi umur (hidup), harus dihapus.
+    if (hidup && !kelas.includes("jatuh")) {
       sekali(() => d.remove(), hidup);
     }
 
@@ -482,7 +483,7 @@ const Cerita = (() => {
 
         h.style.animationDuration =
 
-          (idx === 0 ? 0.5 : 0.9) +
+          (idx === 0 ? 0.5 : idx === 1 ? 0.9 : 1.6) +
 
           Math.random() * 0.5 + "s";
 
@@ -544,32 +545,43 @@ const Cerita = (() => {
 
       }
 
-      // Bagian ketiga: suasana mulai tenang.
+      // Bagian ketiga (Titik Nadir): hujan reda pelan-pelan,
+      // langit menghangat, foto muncul satu per satu lalu pudar.
 
       else {
 
+        // Warna perlahan kembali.
+        sekali(() => document.body.classList.add("tenang"), 800);
+
+        // Hujan menipis sampai hilang.
+        sekali(() => stage.classList.add("reda"), 1500);
+
+        // Cahaya kecil yang naik pelan.
+        for (let i = 0; i < 9; i++) {
+
+          const c = document.createElement("span");
+
+          c.className = "cahaya-nadir";
+
+          c.style.left = acakInt(6, 94) + "%";
+
+          c.style.animationDuration = acakInt(9, 15) + "s";
+
+          c.style.animationDelay = -Math.random() * 12 + "s";
+
+          stage.appendChild(c);
+        }
+
+        // Satu foto pada satu waktu, bergantian.
         ulang(() => {
 
           foto(
-
-            "pol redup",
-
-            {
-              left:
-                "50%",
-
-              top:
-                "30%",
-
-              "--rot":
-                acakInt(-4, 4) + "deg"
-            },
-
-            6000
-
+            "pol nadir",
+            { "--rot": acakInt(-4, 4) + "deg" },
+            7200
           );
 
-        }, 6500);
+        }, 7000);
 
       }
     },
@@ -722,7 +734,7 @@ const Cerita = (() => {
 
       stage.innerHTML = "";
 
-      stage.classList.remove("pudar");
+      stage.classList.remove("pudar", "reda");
 
       lirikEl.innerHTML = "";
 
@@ -734,6 +746,8 @@ const Cerita = (() => {
   // =====================================================
 
   function suasana(mood) {
+
+    document.body.classList.remove("tenang");
 
     document.body.classList.toggle(
 
@@ -780,6 +794,8 @@ const Cerita = (() => {
   // =====================================================
 
   async function tungguSampai(p) {
+
+    lewati = false;
 
     const t0 = Date.now();
 
@@ -880,6 +896,8 @@ const Cerita = (() => {
   // =====================================================
 
   async function kartuBab(i, b) {
+
+    lewati = false;
 
     kartu.innerHTML = `
 
