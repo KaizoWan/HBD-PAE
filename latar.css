@@ -1,0 +1,57 @@
+/* ===== LATAR: tiap bab / potongan lagu punya background sendiri + perbaikan tutup amplop ===== */
+
+/* ---------- AMPLOP: tutup yang terbuka harus menunjuk ke ATAS (dulu masih menunjuk ke bawah, jadi segitiga melayang) ---------- */
+.amplop-tutup::after { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* ---------- LATAR PER BAB ---------- */
+.latar-lapis {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  transition: opacity 2.2s ease;
+  background-size: 22px 22px, 100% 100%, 100% 100%;
+}
+.latar-lapis[data-k="badai-2"] { transition-duration: 6s; }
+
+/* 1. Awal kenal — krem hangat, malu-malu */
+.latar-lapis[data-k="manis"] {
+  background-image: radial-gradient(rgba(229,86,111,.12) 1.3px, transparent 1.3px),
+    radial-gradient(circle at 20% 15%, #fff1d6 0, transparent 55%),
+    linear-gradient(160deg, #fff6e9, #ffe3d3 55%, #ffd1c9);
+}
+/* 2. Jatuh cinta — pink-lavender, berbunga-bunga */
+.latar-lapis[data-k="senang"] {
+  background-image: radial-gradient(rgba(255,255,255,.55) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 80% 20%, rgba(255,140,175,.55) 0, transparent 50%),
+    linear-gradient(150deg, #ffd3e2, #f7b9d9 50%, #dcc3f5);
+}
+/* 3. Jarak — senja biru ke ungu */
+.latar-lapis[data-k="jarak"] {
+  background-image: radial-gradient(rgba(255,255,255,.25) 1.2px, transparent 1.2px),
+    linear-gradient(180deg, #2f3e6b 0%, #6a6aa8 45%, #d79ab0 85%, #f7c9a8 100%);
+}
+/* 4a. Badai deras — kelabu gelap */
+.latar-lapis[data-k="badai-0"] {
+  background-image: radial-gradient(rgba(0,0,0,.1) 1.3px, transparent 1.3px),
+    linear-gradient(180deg, #4a515b, #7b838d 60%, #98a0a8);
+}
+/* 4b. Sesi Potret — malam di balik jendela, biru kelabu pekat */
+.latar-lapis[data-k="badai-1"] {
+  background-image: radial-gradient(rgba(255,255,255,.05) 1.3px, transparent 1.3px),
+    radial-gradient(circle at 30% 85%, rgba(120,140,185,.35) 0, transparent 55%),
+    linear-gradient(180deg, #232b3a, #3a4559 55%, #55627a);
+}
+/* 4c. Titik nadir — fajar menghangat */
+.latar-lapis[data-k="badai-2"] {
+  background-image: radial-gradient(rgba(255,255,255,.2) 1.3px, transparent 1.3px),
+    linear-gradient(180deg, #b9b2bf 0%, #e3c3c4 55%, #ffd7a6 100%);
+}
+/* 5. Baikan — langit cerah mint ke kuning */
+.latar-lapis[data-k="baikan"] {
+  background-image: radial-gradient(rgba(255,255,255,.6) 1.5px, transparent 1.5px),
+    linear-gradient(170deg, #d9f3ee, #fff3c9 55%, #ffe0d6);
+}
+/* 6. Sekarang & nanti — emas senja */
+.latar-lapis[data-k="bahagia"] {
+  background-image: radial-gradient(rgba(255,255,255,.45) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 100%, rgba(255,214,120,.8) 0, transparent 60%),
+    linear-gradient(180deg, #ffc6c9, #ffdcb8 60%, #fff0c8);
+}

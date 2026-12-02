@@ -1,0 +1,84 @@
+/* ===== WOW LAYER 🍓✨ — dimuat paling akhir, tinggal hapus kalau tak mau ===== */
+body{animation:bg-geser 40s linear infinite}
+@keyframes bg-geser{to{background-position:44px 22px,-250px -750px}}
+
+/* tombol: kilau + napas */
+.btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.8,.5,1),box-shadow .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:kilau 3.2s ease-in-out infinite}
+@keyframes kilau{55%,100%{transform:translateX(120%)}}
+.btn:hover{transform:translateY(-3px) scale(1.06) rotate(-1.5deg)}
+.btn.lewati{position:absolute;right:16px;bottom:16px}
+.btn.lewati:hover{opacity:1}
+.btn-besar{animation:napas 1.8s ease-in-out infinite}
+@keyframes napas{50%{scale:1.07}}
+
+/* kertas & tape */
+.tape{animation:tape-goyang 4s ease-in-out infinite}
+@keyframes tape-goyang{50%{rotate:4deg}}
+.judul-lilin.ultah{animation:muncul .8s cubic-bezier(.3,1.6,.5,1),cahaya 2s .8s ease-in-out infinite}
+@keyframes cahaya{50%{text-shadow:0 0 18px rgba(249,184,200,.95),0 0 34px rgba(229,86,111,.4)}}
+
+/* gembok */
+.gembok{animation:gembok-bob 3s ease-in-out infinite}
+@keyframes gembok-bob{50%{translate:0 -7px}}
+.stroberi{animation:berdenyut 2.2s ease-in-out infinite;overflow:visible}
+@keyframes berdenyut{50%{scale:1.05 .96}}
+.stroberi::after{content:"✨";position:absolute;top:12px;right:10px;font-size:16px;animation:twinkle 1.6s ease-in-out infinite}
+.daun{animation:daun-kibas 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes daun-kibas{50%{rotate:-6deg}}
+.gembok.terbuka,.gembok.terbuka .stroberi,.gembok.terbuka .daun{animation:none}
+@keyframes twinkle{0%,100%{opacity:.2;scale:.5;rotate:0}50%{opacity:1;scale:1.2;rotate:25deg}}
+#input-pass:focus{border-bottom-color:var(--stroberi);box-shadow:0 8px 14px -10px rgba(229,86,111,.6)}
+
+/* kue */
+.kue{animation:kue-bob 3.4s ease-in-out infinite}
+@keyframes kue-bob{50%{translate:0 -6px}}
+.buah{animation:buah-loncat 2s ease-in-out infinite}
+.buah:nth-child(3){animation-delay:.3s}.buah:nth-child(4){animation-delay:.6s}.buah:nth-child(5){animation-delay:.9s}
+@keyframes buah-loncat{50%{translate:0 -6px;scale:1.12}}
+@keyframes cahaya-lilin{to{opacity:.55;scale:1.15}}
+.asap{filter:blur(2px)}
+.piring{animation:piring 3.4s ease-in-out infinite}
+@keyframes piring{50%{scale:.94 1;opacity:.85}}
+
+/* amplop & surat */
+.amplop::before{content:"";position:absolute;inset:-26px;background:radial-gradient(closest-side,rgba(249,184,200,.8),transparent);z-index:-1;animation:cahaya-lilin 1.6s ease-in-out infinite alternate}
+.amplop-segel{animation:detak 1.2s ease-in-out infinite}
+@keyframes detak{0%,40%,100%{scale:1}15%{scale:1.3}28%{scale:1.1}}
+.amplop.buka::before{display:none}
+.surat{transform-origin:top center;animation:surat-buka .95s cubic-bezier(.2,1.2,.3,1)}
+@keyframes surat-buka{from{transform:perspective(900px) rotateX(-75deg) scale(.7);opacity:0}to{transform:rotate(-.8deg);opacity:1}}
+.kursor-ketik{box-shadow:0 0 8px var(--stroberi)}
+
+/* player */
+.player:has(.vinyl.muter){animation:denyut-player 2s ease-in-out infinite}
+@keyframes denyut-player{50%{box-shadow:0 6px 26px rgba(229,86,111,.5)}}
+.player-btn{transition:transform .2s cubic-bezier(.3,1.8,.5,1)}.player-btn:hover{transform:scale(1.2)}
+
+/* toples, kuis, kado, credit */
+.toples:not(.goyang){animation:kue-bob 3s ease-in-out infinite}
+.toples-kaca .slip{animation:slip-ngambang 3s ease-in-out infinite}
+.toples-kaca .slip:nth-child(odd){animation-delay:-1.3s}
+@keyframes slip-ngambang{50%{translate:0 -5px;scale:1.08}}
+.pilihan button:not(.salah){animation:kuis-masuk .6s cubic-bezier(.3,1.6,.5,1) both}
+.pilihan button:nth-child(2){animation-delay:.1s}.pilihan button:nth-child(3){animation-delay:.2s}.pilihan button:nth-child(4){animation-delay:.3s}
+@keyframes kuis-masuk{from{opacity:0;translate:-26px 0;scale:.8}}
+.pilihan button.benar{animation:benar-pop .6s cubic-bezier(.3,1.8,.5,1)}
+@keyframes benar-pop{40%{scale:1.14}}
+.kuis-pesan{animation:muncul .4s cubic-bezier(.3,1.6,.5,1)}
+.kado-box::before{content:"";position:absolute;inset:-34px;background:radial-gradient(closest-side,rgba(255,214,120,.65),transparent);animation:cahaya-lilin 1.5s ease-in-out infinite alternate;z-index:-1}
+.kado-box.buka::before{animation:none;opacity:.9;scale:1.5;transition:all .8s}
+.credit-besar{animation:cahaya 2.4s ease-in-out infinite}
+.credit-baris.tampil{animation:ngambang 3.6s ease-in-out infinite}
+
+/* cerita: kerlip bintang halus */
+#scene-cerita::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(2px 2px at 78% 16%,#fff,transparent),radial-gradient(3px 3px at 60% 70%,#fff9c9,transparent),radial-gradient(2px 2px at 30% 82%,#fff,transparent),radial-gradient(3px 3px at 90% 55%,#fff9c9,transparent);animation:kerlip-bg 3s ease-in-out infinite alternate}
+@keyframes kerlip-bg{from{opacity:.15}to{opacity:.9}}
+
+/* partikel dari wow.js */
+.pcl{position:fixed;z-index:90;pointer-events:none;line-height:1;user-select:none}
+.bintang{position:fixed;z-index:1;pointer-events:none;color:#fff;text-shadow:0 0 8px #f9b8c8;animation:twinkle var(--d,3s) var(--w,0s) ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){
+  body,.btn::after,.btn-besar,.tape,.gembok,.stroberi,.daun,.kue,.buah,.piring,.toples,.slip,.bintang,.amplop-segel,.credit-baris.tampil{animation:none!important}
+}

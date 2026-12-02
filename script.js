@@ -30,6 +30,7 @@ function keScene(id) {
   const grupMainMain = [
     "scene-toples",
     "scene-kuis",
+    "scene-game",
     "scene-kado"
   ];
 
@@ -45,7 +46,7 @@ function keScene(id) {
   // Scene lain menghentikan musik sebelumnya.
 
   if (!musikTetap) {
-    Pemutar.berhenti();
+    Pemutar.berhentiHalus(900);
   }
 
   document.querySelectorAll(".scene").forEach((s) => {
@@ -79,9 +80,9 @@ function toast(teks) {
 // =====================================================
 
 function buatDoodles() {
-  const ikon = ["🍓", "🍓", "🤍", "💗", "🎀", "✿"];
+  const ikon = ["🍓", "🍓", "🤍", "💗", "🎀", "✿", "🎈", "🌸", "🦋", "✨"];
   const wadah = $("#doodles");
-  const jumlah = window.innerWidth < 700 ? 10 : 18;
+  const jumlah = window.innerWidth < 700 ? 16 : 30;
 
   wadah.innerHTML = "";
 
@@ -588,8 +589,75 @@ const Pemutar = {
   // Menghentikan seluruh sumber musik.
 
   berhenti() {
+    this.antri++;
+    this._henti();
+  },
+
+  // ---------------------------------------------------
+  // Berhenti dengan suara memudar pelan (fade out).
+  // Mengembalikan Promise yang selesai saat sudah senyap.
+  // ---------------------------------------------------
+  berhentiHalus(ms = 900) {
+    const a = this.audio;
+
+    const kotak = this.mode === "kotak" && MusikKotak.aktif && MusikKotak.master && MusikKotak.ctx;
+
+    const lagu =
+      this.mode === "lagu" &&
+      !a.paused &&
+      !a.muted &&
+      !a.ended &&
+      a.volume > 0;
+
+    // Tidak ada suara yang perlu dipudarkan.
+    if (!kotak && !lagu) {
+      this._henti();
+      return Promise.resolve();
+    }
+
+    return new Promise((selesai) => {
+      this._penunggu.push(selesai);
+
+      clearInterval(this.fadeTimer);
+
+      const mulaiVol = lagu ? a.volume : 1;
+      const t0 = performance.now();
+
+      if (kotak) {
+        try {
+          const g = MusikKotak.master.gain;
+          const now = MusikKotak.ctx.currentTime;
+          g.cancelScheduledValues(now);
+          g.setValueAtTime(g.value, now);
+          g.linearRampToValueAtTime(0.0001, now + ms / 1000);
+        } catch {}
+      }
+
+      this.fadeTimer = setInterval(() => {
+        const k = Math.min(1, (performance.now() - t0) / ms);
+
+        if (lagu) {
+          a.volume = Math.max(0, mulaiVol * (1 - k) * (1 - k));
+        }
+
+        if (k >= 1) {
+          this._henti();
+        }
+      }, 40);
+    });
+  },
+
+  _penunggu: [],
+  antri: 0,
+
+  _henti() {
     this.request++;
     this.playRequest++;
+
+    // Bangunkan semua yang menunggu fade selesai.
+    const tunggu = this._penunggu;
+    this._penunggu = [];
+    setTimeout(() => tunggu.forEach((f) => f()), 0);
 
     this.mode = null;
 
@@ -658,6 +726,28 @@ const Pemutar = {
   // ===================================================
 
   lagu(id, mulai = 0) {
+    const a = this.audio;
+
+    const adaSuara =
+      (this.mode === "lagu" && !a.paused && !a.muted && !a.ended && a.volume > 0) ||
+      (this.mode === "kotak" && MusikKotak.aktif);
+
+    // Ada lagu lain yang sedang bunyi: pudarkan dulu, baru lagu baru mulai.
+    if (adaSuara) {
+      const giliran = ++this.antri;
+
+      this.berhentiHalus(800).then(() => {
+        if (giliran === this.antri) this._mulaiLagu(id, mulai);
+      });
+
+      return;
+    }
+
+    this.antri++;
+    this._mulaiLagu(id, mulai);
+  },
+
+  _mulaiLagu(id, mulai = 0) {
     const data = CONFIG.lagu[id];
 
     this.berhenti();
@@ -696,6 +786,7 @@ const Pemutar = {
       "scene-surat",
       "scene-toples",
       "scene-kuis",
+      "scene-game",
       "scene-kado",
       "scene-credit"
     ].includes(sceneAktif);
@@ -1317,7 +1408,9 @@ function initLilin() {
 
     void wrap.offsetWidth;
 
-    wrap.classList.add("hembus");
+    // Tiupan 1 dan 2: api rebah lalu bangkit lagi.
+    // Tiupan 3 langsung memakai animasi padam.
+    if (hitung < 3) wrap.classList.add("hembus");
 
     // Tiupan pertama.
 
@@ -1730,16 +1823,39 @@ function initSurat() {
     sudahBuka = true;
 
     amplop.classList.add("buka");
+    $("#petunjuk-amplop").classList.add("tersembunyi");
 
-    $("#petunjuk-amplop").classList.add(
-      "tersembunyi"
+    await tunggu(950);
+    amplop.classList.add("keluar");
+
+    await tunggu(1100);
+
+    // Surat tumbuh dari posisi kertas di dalam amplop (tanpa lompatan).
+    const sr = $("#surat");
+    const kr = $(".amplop-kertas").getBoundingClientRect();
+
+    sr.classList.remove("tersembunyi");
+
+    const r = sr.getBoundingClientRect();
+
+    const dx = kr.left + kr.width / 2 - (r.left + r.width / 2);
+    const dy = kr.top + kr.height / 2 - (r.top + r.height / 2);
+
+    sr.animate(
+      [
+        {
+          transform: `translate(${dx}px, ${dy}px) scale(${kr.width / r.width}, ${kr.height / r.height}) rotate(-1.2deg)`,
+          opacity: 0,
+        },
+        { opacity: 1, offset: 0.15 },
+        { transform: "translate(0, 0) scale(1, 1) rotate(-0.8deg)", opacity: 1 },
+      ],
+      { duration: 1100, easing: "cubic-bezier(.22,.9,.3,1)", fill: "backwards" }
     );
 
-    await tunggu(1500);
+    amplop.classList.add("turun");
 
-    amplop.classList.add("tersembunyi");
-
-    $("#surat").classList.remove("tersembunyi");
+    setTimeout(() => amplop.classList.add("tersembunyi"), 850);
 
     ketikSurat();
   });

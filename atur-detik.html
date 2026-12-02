@@ -117,7 +117,7 @@
     <!-- hasil -->
     <section class="kartu full">
       <h2>Hasil (siap disalin ke config.js)</h2>
-      <p class="kecil">Tiap baris sudah lengkap dengan lirik dari config.js. Ganti baris yang lagunya sama di bagian <code>bab</code>. Catatan tersimpan otomatis di browser ini.</p>
+      <p class="kecil">Hasilnya tinggal ditempel ke config.js. Ganti baris yang lagunya sama di bagian <code>bab</code>. Catatan tersimpan otomatis di browser ini.</p>
       <textarea id="hasil" readonly></textarea>
       <div class="baris">
         <button class="btn" id="btn-salin">📋 salin semua</button>
@@ -160,12 +160,6 @@
       return m + ":" + s;
     };
     const bulat = (n) => Math.round(n * 10) / 10;
-
-    // lirik dari config.js untuk tiap lagu
-    function liriknya(id) {
-      for (const b of CONFIG.bab) for (const p of b.potongan) if (p.lagu === id) return p.lirik || [];
-      return [];
-    }
 
     // ---------- daftar lagu ----------
     function gambarDaftar() {
@@ -292,8 +286,7 @@
       ids.forEach((id) => {
         const c = catatan[id];
         if (!c || c.mulai == null || c.selesai == null) return;
-        const lirik = JSON.stringify(liriknya(id));
-        baris.push(`{ lagu: "${id}", mulai: ${c.mulai}, selesai: ${c.selesai}, lirik: ${lirik} },  // ${CONFIG.lagu[id].judul}`);
+        baris.push(`{ lagu: "${id}", mulai: ${c.mulai}, selesai: ${c.selesai} },  // ${CONFIG.lagu[id].judul}`);
       });
       const belum = ids.filter((id) => !(catatan[id] && catatan[id].mulai != null && catatan[id].selesai != null)).map((id) => CONFIG.lagu[id].judul);
       $("#hasil").value = (baris.length ? baris.join("\n") : "(belum ada lagu yang lengkap)")

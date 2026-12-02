@@ -11,6 +11,11 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="cerita.css" />
   <link rel="stylesheet" href="tahap4.css" />
+  <link rel="stylesheet" href="wow.css" />
+  <link rel="stylesheet" href="perbaikan.css" />
+  <link rel="stylesheet" href="halus.css" />
+  <link rel="stylesheet" href="meriah.css" />
+  <link rel="stylesheet" href="latar.css" />
 </head>
 <body>
   <div id="doodles" aria-hidden="true"></div>
@@ -95,7 +100,6 @@
   <section class="scene" id="scene-cerita">
     <div id="stage"></div>
     <div class="paper" id="kartu-bab"></div>
-    <div id="lirik"></div>
     <button class="btn lewati" id="btn-lewati">lewati ›</button>
   </section>
 
@@ -126,6 +130,22 @@
         <h2 id="kuis-tanya"></h2>
         <div class="pilihan" id="kuis-pilihan"></div>
         <p class="kuis-pesan" id="kuis-pesan"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SCENE 5b: MINIGAME ========== -->
+  <section class="scene" id="scene-game">
+    <div class="t4-wrap">
+      <h2 class="judul">tangkap stroberinya 🍓</h2>
+      <p class="kecil" id="game-info"></p>
+      <div id="game-area">
+        <div id="game-skor"></div>
+        <div id="game-keranjang">🧺</div>
+      </div>
+      <div class="game-aksi">
+        <button class="btn" id="btn-game-mulai">mulai 🍓</button>
+        <button class="btn btn-besar tersembunyi" id="btn-game-lanjut">lanjut 🎁</button>
       </div>
     </div>
   </section>
@@ -170,5 +190,9 @@
   <script src="script.js"></script>
   <script src="cerita.js"></script>
   <script src="tahap4.js"></script>
+  <script src="wow.js"></script>
+  <script src="kata.js"></script>
+  <script src="meriah.js"></script>
+  <script src="latar.js"></script>
 </body>
 </html>

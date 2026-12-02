@@ -68,14 +68,14 @@ function initToples() {
 
 // ---------- KUIS ----------
 function keKuis() {
-  if (!CONFIG.kuis || !CONFIG.kuis.length) return keKado();
+  if (!CONFIG.kuis || !CONFIG.kuis.length) return keGame();
   keScene("scene-kuis");
   tampilSoal(0);
 }
 
 function tampilSoal(n) {
   const soal = CONFIG.kuis[n];
-  if (!soal) return keKado();
+  if (!soal) return keGame();
   $("#kuis-nomor").textContent = `pertanyaan ${n + 1} dari ${CONFIG.kuis.length}`;
   $("#kuis-tanya").textContent = soal.tanya;
   $("#kuis-pesan").textContent = "";
@@ -143,10 +143,10 @@ async function keCredit() {
 
   const dari = (CONFIG.surat.tandaTangan || "").replace(/^[—–-]\s*/, "");
   const baris = [
-    ["credit-besar", `Happy Birthday, ${CONFIG.panggilan}! 🍓`],
+    ["credit-besar", `Happy Birthday Sayangg, ${CONFIG.panggilan}! 🍓`],
     ["credit-sedang", CONFIG.namaLengkap],
-    ["credit-kecil", dari ? `dibuat dengan sayang oleh ${dari}` : ""],
-    ["credit-kecil", `${CONFIG.foto.jumlah} foto, ${CONFIG.bab.length} bab cerita`],
+    ["credit-kecil", dari ? `dibuat dengan penuhhh sayanggg olehhh ${dari}` : ""],
+    ["credit-kecil", `${CONFIG.foto.jumlah} foto, ${CONFIG.bab.length} bab cerita , happy 20 tahunn sayangg! 🎉`],
     ["credit-sedang", "lagu-lagu kita"],
     ...Object.values(CONFIG.lagu).map((l) => ["credit-kecil", `${l.judul} · ${l.artis}`]),
     ["credit-sedang", CONFIG.jarak.penutup],

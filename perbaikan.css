@@ -1,0 +1,87 @@
+/* ===== PERBAIKAN V2: api lilin, amplop 3D ===== */
+
+/* ---------- LILIN & API ---------- */
+.lilin{box-shadow:inset 0 4px 0 rgba(255,255,255,.65),inset -3px 0 4px rgba(229,86,111,.2)}
+.lilin::before{content:"";position:absolute;left:50%;top:-6px;width:2px;height:9px;margin-left:-1px;background:linear-gradient(#5b4040,#2e2020);border-radius:1px}
+.lilin:nth-child(1){--dur:1.15s;--dl:-.2s}.lilin:nth-child(2){--dur:1.4s;--dl:-.7s}.lilin:nth-child(3){--dur:1.25s;--dl:-.45s}
+.api{width:15px;height:34px;margin-left:-7.5px;margin-bottom:3px;border-radius:0;box-shadow:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%' cy='88%' r='75%'%3E%3Cstop offset='0' stop-color='%23fff4c4'/%3E%3Cstop offset='0.3' stop-color='%23ffd24f'/%3E%3Cstop offset='0.65' stop-color='%23ff9430'/%3E%3Cstop offset='1' stop-color='%23ff4f1a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M10.5 0C12 8 19 15 19 26C19 34 15 39.5 10 39.5C5 39.5 1 34 1 26C1 18 7 14 8.5 8C9.2 5 10 2.5 10.5 0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  filter:drop-shadow(0 0 5px rgba(255,170,60,.85));
+  transform-origin:50% 100%;scale:var(--besar,1);transition:scale .12s linear;
+  animation:api-goyang var(--dur,1.3s) ease-in-out var(--dl,0s) infinite}
+.api::before{content:"";position:absolute;left:25%;right:25%;bottom:2px;height:58%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%' cy='92%' r='75%'%3E%3Cstop offset='0' stop-color='%237fb0ff'/%3E%3Cstop offset='0.18' stop-color='%23ffffff'/%3E%3Cstop offset='0.6' stop-color='%23fff6c8'/%3E%3Cstop offset='1' stop-color='%23ffe27a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M10.5 0C12 8 19 15 19 26C19 34 15 39.5 10 39.5C5 39.5 1 34 1 26C1 18 7 14 8.5 8C9.2 5 10 2.5 10.5 0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:api-inti .9s ease-in-out infinite alternate;transform-origin:50% 100%}
+.api::after{content:"";position:absolute;left:50%;top:60%;width:90px;height:90px;translate:-50% -50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,196,90,.5),rgba(255,160,60,.18) 55%,transparent);animation:api-cahaya 1.6s ease-in-out infinite alternate}
+@keyframes api-goyang{
+  0%{transform:rotate(-2deg) skewX(3deg) scale(1,1)}
+  18%{transform:rotate(1.5deg) skewX(-2deg) scale(.95,1.07)}
+  37%{transform:rotate(-1deg) skewX(4deg) scale(1.04,.96)}
+  58%{transform:rotate(2.5deg) skewX(-3deg) scale(.96,1.05)}
+  80%{transform:rotate(-1.5deg) skewX(1deg) scale(1.03,1)}
+  100%{transform:rotate(-2deg) skewX(3deg) scale(1,1)}}
+@keyframes api-inti{to{scale:.9 1.08;opacity:.9}}
+@keyframes api-cahaya{to{opacity:.65;scale:.88}}
+@keyframes hembus-api{0%,100%{transform:none}35%{transform:translateX(9px) skewX(30deg) scale(.5,.7)}}
+.asap{bottom:calc(100% + 10px);width:10px;height:10px;margin-left:-5px;background:radial-gradient(circle,rgba(190,170,175,.75),rgba(190,170,175,0) 70%);filter:blur(1.5px)}
+@keyframes asap{
+  0%{opacity:.85;transform:translate(0,0) scale(.8)}
+  35%{opacity:.6;transform:translate(6px,-22px) scale(2)}
+  70%{opacity:.3;transform:translate(-5px,-44px) scale(3.2)}
+  100%{opacity:0;transform:translate(4px,-68px) scale(4.5)}}
+
+/* ---------- AMPLOP 3D ---------- */
+.amplop{perspective:900px}
+.amplop-belakang{background:linear-gradient(#d9475f,#e5566f);box-shadow:0 12px 24px rgba(198,61,87,.28)}
+.amplop-kertas{z-index:2;
+  background:linear-gradient(180deg,transparent 31%,rgba(0,0,0,.05) 33%,transparent 35%,transparent 64%,rgba(0,0,0,.05) 66%,transparent 68%),#fffdfa;
+  box-shadow:0 0 4px rgba(0,0,0,.15);transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.amplop-depan{z-index:3;background:linear-gradient(160deg,#fbc4d1,#f6a9bb)}
+.amplop-tutup{z-index:4;background:none;clip-path:none;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.3,1),z-index 0s 0s}
+.amplop-tutup::before,.amplop-tutup::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}
+.amplop-tutup::before{background:linear-gradient(#f4a3b6,#ee90a7)}
+.amplop-tutup::after{background:linear-gradient(#cf405a,#e0566f);transform:rotateX(180deg)}
+.amplop-segel{z-index:5}
+.amplop.buka .amplop-tutup{transform:rotateX(180deg);z-index:1;transition:transform .7s cubic-bezier(.4,.1,.3,1),z-index 0s .3s}
+.amplop.buka .amplop-kertas{transform:translateY(-12px)}
+.amplop.keluar .amplop-kertas{transform:translateY(-178px) rotate(-1.2deg)}
+.amplop.turun{transform:translateY(50px) scale(.92);opacity:0;transition:transform .7s ease,opacity .5s ease}
+.surat{animation:surat-keluar 1s cubic-bezier(.2,.9,.3,1)}
+@keyframes surat-keluar{
+  0%{transform:translateY(-40px) scale(.42) rotate(0);opacity:0}
+  15%{opacity:1}
+  100%{transform:rotate(-.8deg);opacity:1}}
+
+/* ---------- TIUPAN LEBIH LUWES ---------- */
+.lilin:nth-child(1){--i:0}.lilin:nth-child(2){--i:1}.lilin:nth-child(3){--i:2}
+
+/* tiup 1 & 2: api rebah tertiup, hampir mati, lalu bangkit lagi */
+.hembus .lilin:not(.mati) .api{
+  animation:
+    api-tiup .95s cubic-bezier(.35,.1,.3,1) calc(var(--i) * 70ms) both,
+    api-goyang var(--dur,1.3s) ease-in-out calc(var(--i) * 70ms + .95s) infinite}
+@keyframes api-tiup{
+  0%{transform:none;opacity:1}
+  15%{transform:translateX(4px) rotate(14deg) skewX(18deg) scale(.8,1.15)}
+  35%{transform:translateX(10px) rotate(28deg) skewX(34deg) scale(.45,1.2);opacity:.75}
+  52%{transform:translateX(6px) rotate(12deg) skewX(16deg) scale(.6,.85);opacity:.6}
+  70%{transform:translateX(-2px) rotate(-7deg) skewX(-8deg) scale(1.08,.92);opacity:1}
+  86%{transform:rotate(3deg) scale(.97,1.04)}
+  100%{transform:rotate(-2deg) skewX(3deg);opacity:1}}
+
+/* tiup 3: api rebah, berkedip lemah, lalu padam */
+.lilin.mati .api{animation:api-padam .85s cubic-bezier(.4,.1,.5,1) forwards}
+@keyframes api-padam{
+  0%{transform:none;opacity:1}
+  20%{transform:translateX(5px) rotate(18deg) skewX(24deg) scale(.7,1.2)}
+  40%{transform:translateX(10px) rotate(30deg) skewX(36deg) scale(.4,1.3);opacity:.9}
+  58%{transform:translateX(3px) rotate(-6deg) scale(.55,.8);opacity:.65}
+  78%{transform:translateX(8px) rotate(22deg) skewX(30deg) scale(.22,.9);opacity:.3}
+  100%{transform:translateX(10px) rotate(26deg) scale(.05,.5);opacity:0}}
+.lilin.mati .asap{animation:asap 2.2s ease-out .35s both}
+
+/* bara di sumbu setelah padam */
+.lilin.mati::before{animation:bara 1.6s ease-out .5s both}
+@keyframes bara{
+  0%{background:#ff8a3d;box-shadow:0 0 7px 2px rgba(255,120,50,.9)}
+  100%{background:#2e2020;box-shadow:none}}

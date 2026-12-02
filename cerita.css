@@ -73,43 +73,9 @@ body.badai #kartu-bab {
   margin-top: 6px;
 }
 
-/* =========================================
-   ANIMASI LIRIK LAGU
-   ========================================= */
+/* ANIMASI MUNCUL TEKS */
 
-#lirik {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 16%;
-  z-index: 4;
-  text-align: center;
-  pointer-events: none;
-  padding: 0 20px;
-}
-
-#lirik span {
-  display: block;
-  font-family: "Caveat", cursive;
-  font-weight: 700;
-  font-size: 3rem;
-  line-height: 1.1;
-  color: var(--stroberi-tua);
-
-  text-shadow:
-    0 2px 0 #fff,
-    0 0 18px rgba(255, 255, 255, .95);
-
-  opacity: 0;
-  animation: lirik-masuk 1.2s forwards;
-}
-
-body.badai #lirik span {
-  color: #f3f3f3;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
-}
-
-@keyframes lirik-masuk {
+@keyframes teks-masuk {
 
   from {
     opacity: 0;
@@ -277,31 +243,6 @@ body.badai #lirik span {
 
 }
 
-/* ---------- FOTO REDUP ---------- */
-
-.pol.redup {
-  width: 210px;
-
-  filter:
-    grayscale(1)
-    brightness(.7);
-
-  opacity: 0;
-  animation: redup 6s ease forwards;
-}
-
-@keyframes redup {
-
-  0%, 100% {
-    opacity: 0;
-  }
-
-  35%, 65% {
-    opacity: .85;
-  }
-
-}
-
 /* ---------- PARTIKEL HUJAN ---------- */
 
 .hujan {
@@ -459,62 +400,6 @@ body.badai #lirik span {
 }
 
 /* =========================================
-   ANIMASI LEDAKAN FOTO LAMA
-   Dipertahankan untuk kompatibilitas.
-   Bab 6 sekarang menggunakan final-photo.
-   ========================================= */
-
-.bom {
-  position: absolute;
-  left: 50%;
-  top: 45%;
-  width: 150px;
-  padding: 6px 6px 22px;
-  background: #fff;
-
-  box-shadow:
-    0 8px 20px rgba(90, 64, 72, .25);
-
-  animation: bom 3s ease-out forwards;
-}
-
-.bom img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-
-@keyframes bom {
-
-  0% {
-    transform:
-      translate(-50%, -50%)
-      scale(.2)
-      rotate(0);
-
-    opacity: 0;
-  }
-
-  15% {
-    opacity: 1;
-  }
-
-  100% {
-    transform:
-      translate(
-        calc(-50% + var(--dx)),
-        calc(-50% + var(--dy))
-      )
-      scale(1)
-      rotate(var(--rot));
-
-    opacity: 0;
-  }
-
-}
-
-/* =========================================
    BAB 3 — PETA JARAK
    ========================================= */
 
@@ -567,7 +452,7 @@ body.badai #lirik span {
   font-family: "Caveat", cursive;
   font-size: 1.8rem;
   min-height: 2.2em;
-  animation: lirik-masuk 1.2s both;
+  animation: teks-masuk 1.2s both;
 }
 
 /* =========================================
@@ -583,18 +468,6 @@ body.badai #lirik span {
 
   .perangko {
     width: 80px;
-  }
-
-  .bom {
-    width: 105px;
-  }
-
-  #lirik span {
-    font-size: 2.2rem;
-  }
-
-  #lirik {
-    bottom: 12%;
   }
 
   .km {
@@ -691,25 +564,6 @@ body.badai #lirik span {
       translateY(78vh)
       rotate(var(--rot, 6deg));
 
-  }
-
-}
-
-/* Foto redup tetap terlihat */
-
-.pol.redup {
-  animation:
-    redup-tetap 2s ease forwards;
-}
-
-@keyframes redup-tetap {
-
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: .85;
   }
 
 }
@@ -866,11 +720,6 @@ body.badai.tenang {
 body.badai.tenang #stage,
 body.badai.tenang #kartu-bab {
   filter: grayscale(0);
-}
-
-body.badai.tenang #lirik span {
-  color: var(--stroberi-tua);
-  text-shadow: 0 2px 0 #fff, 0 0 18px rgba(255, 255, 255, .95);
 }
 
 /* hujan menipis sampai hilang */

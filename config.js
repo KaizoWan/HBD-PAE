@@ -10,11 +10,11 @@ const CONFIG = {
 
   // ---------- GEMBOK ----------
   password: "26072025",
-  petunjukPassword: "Hari pertama kita jadi 'kita' 🤍 (ddmmyyyy)",
+  petunjukPassword: "Hari pertama kita jadian 'kita' 🤍 (ddmmyyyy)",
 
   pesanSalah: [
-    "Hmm… kamu beneran Pae bukan? 🤨",
-    "Salah sayang, coba inget-inget lagi 😤",
+    "Hmmzz… kamu beneran Pae bukan? 🤨",
+    "Salah sayangkuu, coba inget-inget lagi deh 😤",
     "Masa lupa sih hari itu… 🥲",
     "Petunjuk: bulan Juli, tahun 2025 👀",
   ],
@@ -109,11 +109,12 @@ const CONFIG = {
     pembuka: "Haii Pae,",
 
     paragraf: [
-      "Pertama hihi aku mau mengucapkan selamat ulang tahun yaa sayangku 🥹 sehat selalu, panjang umur, dan semoga semua impianmu tercapai 🤍",
-      "Kedua tetapi aku mau bilang kalau aku sayang banget sama kamu, dan aku seneng banget bisa kenal sama kamu, bisa jadi pacar kamu, dan bisa nemenin kamu sampai sekarang 🥹",
+      "Pertama hihi aku nakk mengucapkan selamat ulang tahun yaa sayangkuuu 🥹 sehat selalu, panjang umur, dan semoga semua impianmu tercapai 🤍, dan tentunyaa di lancarkan semuwa urusannya, di beri rezekii yang banyaakk 🥹",
+      "Kedua aku nakk bilang kaloo aku sayang banget sama kamu hihi mwah, dan aku seneng bangettt bisa kenal sama kamuuu ieu, bisa jadi pacar kamu yang gamteng bgt inii, dan bisa nemenin kamu sampai sekaranggg 🥹",
+      "Ketiga, makasihh ya udah sabar sama aku, apalagi pas kita jauhh gini ldr. 821 km emang jauh, tapi kamu selalu deket di hati aku seng hehe 🤍 semoga suatu hari nanti aku bisa kasih kamu pelukan yang selama ini cuma bisa kita bayangin yhh 🥹",
     ],
 
-    penutup: "Selamat ulang tahun, sayang 🍓",
+    penutup: "Selamat ulang tahun, sayangkuu princess 🍓",
 
     tandaTangan: "— si ganteng pacall kamuu",
 
@@ -139,19 +140,14 @@ const CONFIG = {
     {
       judul: "Awal kenal",
       mood: "manis",
-      tulisan: "Pertama kali kita kenal, aku langsung suka sama kamu 🥹",
+      tulisan: "Pertama kali kita kenal, kamu langsung jadi incaran aku ehe 🥹",
 
       potongan: [
 
         {
           lagu: "birds-call-your-name",
           mulai: 42,
-          selesai: 0,
-
-          lirik: [
-            "and i hope and i pray",
-            "you gave me butterflies"
-          ]
+          selesai: 0
         },
 
       ],
@@ -165,15 +161,14 @@ const CONFIG = {
     {
       judul: "Jatuh cinta",
       mood: "senang",
-      tulisan: "Pertama kali aku kenal kamu aku udah jatuh cinta sama kamu, tapi aku malu buat bilang ke kamu, dan masih menjadi milik orang lain 🥹",
+      tulisan: "gatau mengapa tapii aku udah terpikat sama kamu pandangan pertama anjaayy, tapi aku malu buat bilang ke kamuu, dan masih menjadi milik orang lain sedii 🥹",
 
       potongan: [
 
         {
           lagu: "jatuh-suka",
           mulai: 10,
-          selesai: 0,
-          lirik: []
+          selesai: 0
         },
 
       ],
@@ -187,15 +182,14 @@ const CONFIG = {
     {
       judul: "Jarak",
       mood: "jarak",
-      tulisan: "Kita jauh, tapi hati tetap dekat 🤍",
+      tulisan: "Kita jauhhh, tapi dekat di hatii 🤍",
 
       potongan: [
 
         {
           lagu: "negoro-angin",
           mulai: 42,
-          selesai: 0,
-          lirik: []
+          selesai: 0
         },
 
       ],
@@ -220,28 +214,21 @@ const CONFIG = {
         {
           lagu: "the-cure",
           mulai: 70,
-          selesai: 0,
-
-          lirik: [
-            "but my head is full",
-            "it'll never be the cure"
-          ]
+          selesai: 0
         },
 
         // Badai mulai mereda
         {
           lagu: "sesi-potret",
           mulai: 39,
-          selesai: 0,
-          lirik: []
+          selesai: 0
         },
 
         // Suasana mulai tenang
         {
           lagu: "titik-nadir",
           mulai: 0,
-          selesai: 0,
-          lirik: []
+          selesai: 0
         },
 
       ],
@@ -262,8 +249,7 @@ const CONFIG = {
         {
           lagu: "2001x",
           mulai: 126,
-          selesai: 0,
-          lirik: []
+          selesai: 0
         },
 
       ],
@@ -284,8 +270,7 @@ const CONFIG = {
         {
           lagu: "penjaga-hati",
           mulai: 32,
-          selesai: 0,
-          lirik: []
+          selesai: 0
         },
 
       ],
@@ -318,8 +303,15 @@ const CONFIG = {
   // =====================================================
 
   alasan: [
-    "Hehe ngak ada alasan aku untuk mencintai kamu, karena aku memang sayang sama kamu 🥹",
-    "Hihi apaa yaa alasannyaa, engga taww memangg kamuu yang aku cintaa 🥹",
+    "Hehe ngak ada alasan siee aku untuk mencintai kamu, karena aku memang sayang sama kamu ogg 🥹",
+    "Hihi apaa yaa alasannyaa, engga taww memangg kamuu yang aku sukakk dan sayangg ii 🥹",
+    "Karena kamu bikin aku pengen jadi versi terbaik dari diriku selaluuuu 🥹",
+    "Karena denger suara kamu aja, capekku langsung ilang eheh agak alayy plcc 🤍",
+    "Karena walau 821 km jauhnya, kamu tetap rumahku hehehe 🏡",
+    "Karena kamu sabar banget ngadepin aku yang kadang ngeselin hehe 😝",
+    "Karena senyum kamu lucu bangettt, bikin aku senyum-senyum sendiri 🍓",
+    "Karena ama kamu, hal biasa jadi terasa spesialll 🤍",
+    "Karena aku pengen ketemu, peluk kamu, dan bilang semua ini langsung biar enakkk 🥺",
   ],
 
   // =====================================================
@@ -341,12 +333,34 @@ const CONFIG = {
       benar: 0,
     },
 
+    {
+      tanya: "Berapa km jarak kita sekarang?",
+      pilihan: ["821 km", "8.021 km", "82 km", "Kayak sebelah rumah"],
+      benar: 0,
+    },
+
+    {
+      tanya: "Kapan kata kita resmi jadi 'kita'?",
+      pilihan: ["26 Juli 2025", "17 Agustus 1945", "1 Januari", "Lupa hehe"],
+      benar: 0,
+    },
+
+    {
+      tanya: "Siapa yang paling sayang sama Pae?",
+      pilihan: ["Aku 🙋", "Aku juga", "Pastinyaa aku", "gamtengg nyaa ian laa"],
+      benar: 3,
+    },
+
   ],
 
   pesanKuisSalah: [
-    "Eitss salah 😝",
-    "Yakin? coba lagi 🤭",
-    "Kamu ngetes aku ya 😤"
+    "Eitss salah ih 😝",
+    "Yakin? coba lagiii 🤭",
+    "Kamu ngetes aku ya ieuu 😤",
+    "Hehe salah, coba inget-inget lagi tahh 🥹",
+    "Awas nyakk kalau salah lagii 😡",
+    "Halah mbohh parahh bgtt salahh terus 😤",
+    "Senggg tak totookk ihh sengajaa salahinn pastii 😤",
   ],
 
   // =====================================================
@@ -355,7 +369,7 @@ const CONFIG = {
 
   kado: {
     judul: "Satu lagi…",
-    petunjuk: "Coba cek ___ deh 👀"
+    petunjuk: "Coba cek rumah dehh ada apaan ehe 👀"
   },
 
   // =====================================================
@@ -364,6 +378,6 @@ const CONFIG = {
 
   nomorWA: "6281216459295",
 
-  pesanWA: "si ganteng pacall kamuu!! aku udah buka web-nya 🥹",
+  pesanWA: "si ganteng pacall kamuu!! dd udah buka web nya mwahh",
 
 };
